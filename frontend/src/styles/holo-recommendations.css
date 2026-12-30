@@ -1,0 +1,330 @@
+
+/* BudgetBuddy Holo 2.1 */
+/* Phase 4B.4 — Smart Recommendations */
+
+.holo-recommendations-panel {
+  min-width: 0;
+}
+
+.holo-recommendation-intro {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px;
+  margin: 20px 0;
+  border: 1px solid rgba(55, 232, 255, 0.18);
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(55, 232, 255, 0.06),
+    rgba(136, 107, 255, 0.08)
+  );
+}
+
+.holo-recommendation-orb {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 68px;
+  height: 68px;
+  border: 1px solid rgba(55, 232, 255, 0.45);
+  border-radius: 50%;
+  color: #37e8ff;
+  background: radial-gradient(
+    circle,
+    rgba(55, 232, 255, 0.18),
+    rgba(136, 107, 255, 0.08)
+  );
+  box-shadow:
+    0 0 25px rgba(55, 232, 255, 0.12),
+    inset 0 0 20px rgba(55, 232, 255, 0.08);
+}
+
+.holo-recommendation-intro strong {
+  font-size: 1.05rem;
+  color: #f3f8ff;
+}
+
+.holo-recommendation-intro p {
+  margin: 8px 0 12px;
+  color: #91a8c6;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.holo-recommendation-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.holo-recommendation-summary > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid rgba(110, 130, 180, 0.16);
+  border-radius: 15px;
+  background: rgba(14, 26, 48, 0.5);
+}
+
+.holo-recommendation-summary .high {
+  color: #ff648c;
+}
+
+.holo-recommendation-summary .medium {
+  color: #ffcf70;
+}
+
+.holo-recommendation-summary .low {
+  color: #7affdc;
+}
+
+.holo-recommendation-summary strong {
+  font-size: 1.9rem;
+}
+
+.holo-recommendation-summary small {
+  color: #91a8c6;
+  font-size: 0.78rem;
+}
+
+.holo-recommendation-cashflow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.holo-recommendation-cashflow > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(110, 130, 180, 0.07);
+}
+
+.holo-recommendation-cashflow small {
+  font-size: 0.75rem;
+  color: #91a8c6;
+}
+
+.holo-recommendation-cashflow strong {
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.holo-recommendation-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 24px 0 18px;
+}
+
+.holo-recommendation-filters button {
+  padding: 9px 14px;
+  border: 1px solid rgba(110, 130, 180, 0.2);
+  border-radius: 30px;
+  color: #91a8c6;
+  background: rgba(14, 26, 48, 0.5);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.holo-recommendation-filters button:hover,
+.holo-recommendation-filters button.selected {
+  color: #37e8ff;
+  border-color: rgba(55, 232, 255, 0.45);
+  background: rgba(55, 232, 255, 0.08);
+}
+
+.holo-recommendation-filters button:focus-visible {
+  outline: 2px solid #37e8ff;
+  outline-offset: 3px;
+}
+
+.holo-recommendation-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.holo-recommendation-card {
+  --recommendation-color: #37e8ff;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid rgba(110, 130, 180, 0.16);
+  border-left: 3px solid var(--recommendation-color);
+  border-radius: 17px;
+  background: linear-gradient(
+    145deg,
+    rgba(17, 31, 53, 0.7),
+    rgba(14, 26, 48, 0.4)
+  );
+}
+
+.holo-recommendation-card.high {
+  --recommendation-color: #ff648c;
+}
+
+.holo-recommendation-card.medium {
+  --recommendation-color: #ffcf70;
+}
+
+.holo-recommendation-card.low {
+  --recommendation-color: #7affdc;
+}
+
+.holo-recommendation-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.holo-recommendation-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: var(--recommendation-color);
+  background: rgba(110, 130, 180, 0.08);
+}
+
+.holo-recommendation-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.holo-recommendation-title strong {
+  font-size: 0.95rem;
+  color: #f3f8ff;
+  overflow-wrap: anywhere;
+}
+
+.holo-recommendation-priority {
+  font-size: 0.68rem;
+  color: var(--recommendation-color);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.holo-recommendation-card > p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: #91a8c6;
+}
+
+.holo-recommendation-amount {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px;
+  border: 1px solid rgba(110, 130, 180, 0.1);
+  border-radius: 12px;
+  background: rgba(8, 18, 34, 0.35);
+}
+
+.holo-recommendation-amount small {
+  color: #91a8c6;
+  font-size: 0.75rem;
+}
+
+.holo-recommendation-amount strong {
+  font-size: 1.55rem;
+  color: var(--recommendation-color);
+  overflow-wrap: anywhere;
+}
+
+.holo-recommendation-action {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(110, 130, 180, 0.12);
+}
+
+.holo-recommendation-action > span {
+  color: #37e8ff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.holo-recommendation-action p {
+  margin: 8px 0 0;
+  color: #a9bbd2;
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.holo-recommendation-disclaimer {
+  margin: 22px 0 0;
+  color: #91a8c6;
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .holo-recommendation-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .holo-recommendation-intro {
+    align-items: flex-start;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .holo-recommendation-orb {
+    width: 48px;
+    height: 48px;
+  }
+
+  .holo-recommendation-orb svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .holo-recommendation-summary {
+    gap: 8px;
+  }
+
+  .holo-recommendation-summary > div {
+    padding: 12px;
+  }
+
+  .holo-recommendation-summary strong {
+    font-size: 1.4rem;
+  }
+
+  .holo-recommendation-cashflow {
+    grid-template-columns: 1fr;
+  }
+
+  .holo-recommendation-card {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-recommendation-filters button {
+    transition: none;
+  }
+}

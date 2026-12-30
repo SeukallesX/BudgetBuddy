@@ -63,6 +63,10 @@ import "../styles/holo-2.1-layout.css";
 
 import FinancialForecast from "../components/FinancialForecast";
 import "../styles/holo-forecast.css";
+import FinancialHealth from "../components/FinancialHealth";
+import "../styles/holo-health.css";
+import SmartRecommendations from "../components/SmartRecommendations";
+import "../styles/holo-recommendations.css";
 import SavingsForecast from "../components/SavingsForecast";
 
 import HoloEffects, {
@@ -1670,7 +1674,23 @@ function DashboardContent() {
               transactions={transactions}
             />
           )}
+          {/* PHASE 4B.3 — FINANCIAL HEALTH MONITOR */}
 
+          {showInsights && (
+            <FinancialHealth
+              transactions={transactions}
+              categoryBudgets={CATEGORY_BUDGETS}
+            />
+          )}
+          {/* PHASE 4B.4 — SMART RECOMMENDATIONS */}
+
+          {showInsights && (
+            <SmartRecommendations
+              transactions={transactions}
+              goals={goals}
+              categoryBudgets={CATEGORY_BUDGETS}
+            />
+          )}
           {showInsights && (
             <section className="holo-panel holo-insights-panel">
               <div className="holo-panel-header">
