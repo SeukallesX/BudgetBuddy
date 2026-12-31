@@ -1,0 +1,554 @@
+
+/* ==================================================
+   BUDGETBUDDY HOLO 3.0 — CRYSTAL EDITION
+   Global Architectural Theme
+   ================================================== */
+
+.holo-shell {
+  --crystal-porcelain: #f7f8fa;
+  --crystal-pearl: #edf3ef;
+  --crystal-gold: #d4b77d;
+  --crystal-emerald: #287d70;
+  --crystal-glacier: #a7cedf;
+  --crystal-ink: #202a36;
+  --crystal-muted: #64766f;
+
+  --crystal-border:
+    rgba(180, 154, 101, 0.25);
+
+  --crystal-surface:
+    rgba(255, 255, 255, 0.78);
+
+  --crystal-shadow:
+    0 12px 40px rgba(32, 42, 54, 0.06);
+
+  min-height: 100vh;
+
+  color: var(--crystal-ink);
+
+  background:
+    radial-gradient(
+      ellipse at 90% 10%,
+      rgba(167, 206, 223, 0.35),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 5% 90%,
+      rgba(212, 183, 125, 0.18),
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      #f7f8fa,
+      #edf3ef,
+      #f5f0e5
+    );
+}
+
+/* ==========================================
+   SIDEBAR
+   ========================================== */
+
+.holo-shell :is(.holo-sidebar, .sidebar) {
+  background: rgba(250, 252, 249, 0.94);
+
+  border-right: 1px solid
+    var(--crystal-border);
+
+  color: var(--crystal-ink);
+
+  backdrop-filter: blur(24px);
+
+  box-shadow:
+    8px 0 35px rgba(32, 42, 54, 0.025);
+}
+
+.holo-shell :is(.holo-sidebar, .sidebar)
+:is(h1, h2, h3, strong) {
+  color: var(--crystal-ink);
+}
+
+.holo-shell :is(.holo-sidebar, .sidebar)
+:is(p, small) {
+  color: var(--crystal-muted);
+}
+
+/* NAVIGATION */
+
+.holo-shell :is(
+  .sidebar-nav,
+  .holo-nav,
+  .holo-sidebar nav,
+  .sidebar nav
+) button {
+  color: #536c62;
+
+  background: transparent;
+
+  border: 1px solid transparent;
+  border-radius: 14px;
+
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.holo-shell :is(
+  .sidebar-nav,
+  .holo-nav,
+  .holo-sidebar nav,
+  .sidebar nav
+) button:hover {
+  color: #287d70;
+
+  background: rgba(40, 125, 112, 0.08);
+
+  transform: translateX(3px);
+}
+
+.holo-shell :is(
+  .sidebar-nav,
+  .holo-nav,
+  .holo-sidebar nav,
+  .sidebar nav
+) :is(
+  button.active,
+  button[aria-current="page"],
+  button.is-active
+) {
+  color: #195e53;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(40, 125, 112, 0.14),
+      rgba(212, 183, 125, 0.12)
+    );
+
+  border-color:
+    rgba(40, 125, 112, 0.24);
+
+  box-shadow:
+    0 4px 15px rgba(40, 125, 112, 0.05);
+}
+
+/* ==========================================
+   MAIN ENVIRONMENT
+   ========================================== */
+
+.holo-shell :is(
+  .holo-main,
+  .holo-content
+) {
+  color: var(--crystal-ink);
+  background: transparent;
+}
+
+/* HEADER */
+
+.holo-shell :is(
+  .holo-topbar,
+  .holo-header,
+  .topbar
+) {
+  background: rgba(250, 252, 249, 0.75);
+
+  border-bottom: 1px solid
+    var(--crystal-border);
+
+  backdrop-filter: blur(20px);
+
+  color: var(--crystal-ink);
+}
+
+.holo-shell :is(
+  .holo-topbar,
+  .holo-header,
+  .topbar
+) :is(h1, h2) {
+  color: var(--crystal-ink);
+}
+
+.holo-shell :is(
+  .wallet-button,
+  .holo-status-button
+) {
+  background: rgba(255, 255, 255, 0.75);
+
+  color: var(--crystal-emerald);
+
+  border: 1px solid
+    rgba(40, 125, 112, 0.2);
+
+  border-radius: 12px;
+}
+
+/* ==========================================
+   PEARLESCENT FINANCIAL PANELS
+   ========================================== */
+
+.holo-shell .holo-panel {
+  background: var(--crystal-surface);
+
+  color: var(--crystal-ink);
+
+  border: 1px solid
+    var(--crystal-border);
+
+  border-radius: 24px;
+
+  box-shadow: var(--crystal-shadow);
+
+  backdrop-filter: blur(20px);
+}
+
+.holo-shell .holo-panel
+:is(h1, h2, h3, h4) {
+  color: var(--crystal-ink);
+}
+
+.holo-shell .holo-panel p {
+  color: var(--crystal-muted);
+}
+
+.holo-shell .holo-eyebrow {
+  color: #8b7447;
+  letter-spacing: 0.12em;
+}
+
+/* ==========================================
+   FINANCIAL STATISTICS
+   ========================================== */
+
+.holo-shell .holo-stat-grid > * {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.92),
+      rgba(237, 243, 239, 0.85)
+    );
+
+  border: 1px solid
+    var(--crystal-border);
+
+  color: var(--crystal-ink);
+
+  box-shadow: var(--crystal-shadow);
+}
+
+.holo-shell .holo-stat-grid
+:is(h2, h3, strong) {
+  color: var(--crystal-ink);
+}
+
+.holo-shell .holo-stat-line {
+  background:
+    linear-gradient(
+      90deg,
+      #287d70,
+      #d4b77d,
+      transparent
+    );
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.holo-shell .primary-button {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #328c7b,
+      #195e53
+    );
+
+  border: 1px solid
+    rgba(40, 125, 112, 0.25);
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 6px 18px rgba(40, 125, 112, 0.12);
+}
+
+.holo-shell .primary-button:hover {
+  box-shadow:
+    0 10px 24px rgba(40, 125, 112, 0.2);
+}
+
+.holo-shell .holo-link {
+  color: var(--crystal-emerald);
+}
+
+/* ==========================================
+   INPUTS AND FILTERS
+   ========================================== */
+
+.holo-shell .holo-panel :is(
+  input:not([type="checkbox"]):not([type="range"]),
+  select,
+  textarea
+) {
+  color: var(--crystal-ink);
+
+  background: rgba(247, 250, 247, 0.9);
+
+  border: 1px solid
+    rgba(40, 125, 112, 0.2);
+
+  border-radius: 12px;
+
+  color-scheme: light;
+}
+
+.holo-shell .holo-panel
+:is(input, textarea)::placeholder {
+  color: #788980;
+}
+
+.holo-shell .holo-panel
+:is(input, select, textarea):focus {
+  outline: 2px solid
+    rgba(40, 125, 112, 0.25);
+
+  border-color: #287d70;
+}
+
+/* ==========================================
+   EMPTY STATES
+   ========================================== */
+
+.holo-shell .holo-empty {
+  background: rgba(237, 243, 239, 0.65);
+
+  color: var(--crystal-muted);
+
+  border: 1px dashed
+    var(--crystal-border);
+
+  border-radius: 16px;
+}
+
+/* ==========================================
+   CHART READABILITY
+   ========================================== */
+
+.holo-shell .recharts-cartesian-axis-tick-value {
+  fill: #64766f;
+}
+
+.holo-shell .recharts-cartesian-grid line {
+  stroke: rgba(40, 125, 112, 0.12);
+}
+
+.holo-shell .recharts-legend-item-text {
+  color: #536c62 !important;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
+.holo-shell button:focus-visible {
+  outline: 2px solid #287d70;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-shell :is(
+    .sidebar-nav,
+    .holo-nav,
+    .holo-sidebar nav,
+    .sidebar nav
+  ) button {
+    transition: none;
+    transform: none;
+  }
+}
+
+
+/* ==================================================
+   HOLO 3.0 — LIVING CRYSTAL ENVIRONMENT
+   ================================================== */
+
+.holo-shell {
+  background: #f4f6f2 !important;
+}
+
+/* MAIN ARCHITECTURAL ENVIRONMENT */
+
+.holo-shell .holo-main {
+  position: relative;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      ellipse at 85% 15%,
+      rgba(167, 206, 223, 0.38),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 15% 80%,
+      rgba(212, 183, 125, 0.18),
+      transparent 50%
+    ),
+    linear-gradient(
+      135deg,
+      #f7f8fa,
+      #e8f0eb,
+      #f5f0e5
+    ) !important;
+}
+
+/* LIVING PEARLESCENT REFLECTIONS */
+
+.holo-shell .holo-main::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 30%,
+      rgba(255, 255, 255, 0.85),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 80% 70%,
+      rgba(40, 125, 112, 0.09),
+      transparent 40%
+    );
+
+  background-size: 150% 150%;
+
+  animation:
+    crystalAmbientFlow 20s ease-in-out infinite;
+}
+
+@keyframes crystalAmbientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* PORCELAIN HEADER */
+
+.holo-shell .holo-main > header {
+  background: rgba(250, 252, 249, 0.95) !important;
+
+  color: #202a36;
+
+  border-bottom:
+    1px solid rgba(180, 154, 101, 0.2);
+
+  backdrop-filter: blur(24px);
+}
+
+.holo-shell .holo-main > header h1 {
+  color: #263e38;
+}
+
+/* CONTENT SPACING */
+
+.holo-shell .holo-content {
+  position: relative;
+
+  background: transparent !important;
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-shell .holo-main::before {
+    animation: none;
+  }
+}
+
+
+/* ==========================================
+   CRYSTAL EDITION — CONTRAST CORRECTIONS
+   ========================================== */
+
+.holo-shell :is(.holo-sidebar, .sidebar) {
+  background: #f8faf7 !important;
+  background-image: none !important;
+
+  color: #263e38 !important;
+
+  border-right: 1px solid #d9e2da;
+}
+
+/* Remove legacy sidebar overlays */
+
+.holo-shell :is(.holo-sidebar, .sidebar)::before,
+.holo-shell :is(.holo-sidebar, .sidebar)::after {
+  background: none !important;
+}
+
+/* Sidebar branding */
+
+.holo-shell :is(.holo-sidebar, .sidebar)
+:is(h1, h2, h3, strong) {
+  color: #263e38 !important;
+}
+
+/* Navigation contrast */
+
+.holo-shell :is(.holo-sidebar, .sidebar)
+nav button {
+  color: #49645b !important;
+  background: transparent !important;
+}
+
+.holo-shell :is(.holo-sidebar, .sidebar)
+nav button:hover {
+  color: #195e53 !important;
+  background: #e5eee7 !important;
+}
+
+.holo-shell :is(.holo-sidebar, .sidebar)
+nav :is(
+  button.active,
+  button.is-active,
+  button[aria-current="page"]
+) {
+  color: #195e53 !important;
+
+  background:
+    linear-gradient(
+      135deg,
+      #dcece3,
+      #f1ebdc
+    ) !important;
+
+  border-color: #b9d1c3 !important;
+}
+
+/* Header controls */
+
+.holo-shell .holo-main > header button {
+  color: #287d70 !important;
+
+  background: #ffffff !important;
+
+  border: 1px solid #d3e2d9 !important;
+
+  box-shadow: none !important;
+}
+
+.holo-shell .holo-main > header button:hover {
+  background: #e7f1ea !important;
+}
+

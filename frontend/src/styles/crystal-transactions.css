@@ -1,0 +1,203 @@
+
+/* ==================================================
+   BUDGETBUDDY HOLO 3.0 — CRYSTAL EDITION
+   Crystal Ledger Workspace
+   ================================================== */
+
+.crystal-ledger-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+/* LEDGER CARDS */
+
+.crystal-ledger-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+
+  min-width: 0;
+  padding: 26px;
+
+  border: 1px solid rgba(212, 183, 125, 0.24);
+  border-radius: 24px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(212, 183, 125, 0.08),
+    rgba(40, 125, 112, 0.05),
+    rgba(255, 255, 255, 0.025)
+  );
+
+  backdrop-filter: blur(18px);
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.crystal-ledger-card:hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(212, 183, 125, 0.5);
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.08),
+    0 0 20px rgba(212, 183, 125, 0.08);
+}
+
+/* CRYSTAL ICONS */
+
+.crystal-ledger-icon {
+  display: grid;
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+
+  border-radius: 16px;
+  border: 1px solid rgba(212, 183, 125, 0.25);
+
+  background: rgba(212, 183, 125, 0.08);
+
+  transition: transform 300ms ease;
+}
+
+.crystal-ledger-card:hover .crystal-ledger-icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.crystal-ledger-card.income .crystal-ledger-icon {
+  color: #49c7a7;
+  background: rgba(40, 125, 112, 0.12);
+}
+
+.crystal-ledger-card.expense .crystal-ledger-icon {
+  color: #d4b77d;
+}
+
+.crystal-ledger-card.records .crystal-ledger-icon {
+  color: #a7cedf;
+}
+
+/* CARD TYPOGRAPHY */
+
+.crystal-ledger-card > span {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.crystal-ledger-card > strong {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.crystal-ledger-card.income > strong {
+  color: #49c7a7;
+}
+
+.crystal-ledger-card.expense > strong {
+  color: #d4b77d;
+}
+
+.crystal-ledger-card > small {
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+/* TRANSACTION CONTENT */
+
+.crystal-ledger-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.crystal-ledger-content > * {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.crystal-transactions-page .holo-panel {
+  min-width: 0;
+  border-radius: 24px;
+}
+
+/* SUBTLE ENTRY ANIMATION */
+
+.crystal-ledger-card {
+  animation: crystal-ledger-reveal 450ms ease both;
+}
+
+.crystal-ledger-card:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.crystal-ledger-card:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+@keyframes crystal-ledger-reveal {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .crystal-ledger-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .crystal-ledger-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .crystal-ledger-content {
+    gap: 20px;
+  }
+
+  .crystal-ledger-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-ledger-card,
+  .crystal-ledger-icon {
+    animation: none;
+    transition: none;
+  }
+
+  .crystal-ledger-card:hover,
+  .crystal-ledger-card:hover .crystal-ledger-icon {
+    transform: none;
+  }
+}

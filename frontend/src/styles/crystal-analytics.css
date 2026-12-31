@@ -1,0 +1,224 @@
+
+/* ==================================================
+   BUDGETBUDDY HOLO 3.0 — CRYSTAL EDITION
+   Financial Analytics Workspace
+   ================================================== */
+
+.crystal-analytics-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+/* FINANCIAL SUMMARY CARDS */
+
+.crystal-analytics-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+
+  min-width: 0;
+  min-height: 150px;
+  padding: 24px;
+
+  border: 1px solid rgba(212, 183, 125, 0.24);
+  border-radius: 24px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(212, 183, 125, 0.08),
+    rgba(40, 125, 112, 0.05),
+    rgba(255, 255, 255, 0.025)
+  );
+
+  backdrop-filter: blur(16px);
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.crystal-analytics-card:hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(212, 183, 125, 0.5);
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.08),
+    0 0 20px rgba(212, 183, 125, 0.06);
+}
+
+.crystal-analytics-card > svg {
+  color: #d4b77d;
+}
+
+.crystal-analytics-card > span {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.crystal-analytics-card > strong {
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+
+/* FINANCIAL COLORS */
+
+.crystal-positive {
+  color: #49c7a7;
+}
+
+.crystal-expense {
+  color: #d4b77d;
+}
+
+.crystal-negative {
+  color: #e78c86;
+}
+
+/* ANALYTICS CONTENT */
+
+.crystal-analytics-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.crystal-analytics-content > * {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* EXISTING FINANCIAL CHART */
+
+.crystal-analytics-page .holo-chart-panel {
+  width: 100%;
+  min-width: 0;
+
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.crystal-analytics-page .holo-chart-area {
+  width: 100%;
+  min-width: 0;
+  height: clamp(300px, 34vw, 420px);
+}
+
+/* BUDGET CATEGORIES */
+
+.crystal-analytics-page .holo-budget-panel {
+  width: 100%;
+  border-radius: 24px;
+}
+
+.crystal-analytics-page .holo-budget-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.crystal-analytics-page .holo-budget-item {
+  min-width: 0;
+  padding: 18px;
+
+  border: 1px solid rgba(212, 183, 125, 0.15);
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  transition: border-color 250ms ease;
+}
+
+.crystal-analytics-page .holo-budget-item:hover {
+  border-color: rgba(212, 183, 125, 0.45);
+}
+
+.crystal-analytics-page .holo-budget-top {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.crystal-analytics-page .holo-progress-track {
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.crystal-analytics-page
+.holo-progress-track > span {
+  background: linear-gradient(
+    90deg,
+    #287d70,
+    #49c7a7
+  );
+
+  transition: width 500ms ease;
+}
+
+.crystal-analytics-page
+.holo-progress-track > span.over-budget {
+  background: linear-gradient(
+    90deg,
+    #c77955,
+    #e78c86
+  );
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+  .crystal-analytics-page .holo-budget-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .crystal-analytics-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .crystal-analytics-card {
+    min-height: 120px;
+    padding: 20px;
+  }
+
+  .crystal-analytics-content {
+    gap: 20px;
+  }
+
+  .crystal-analytics-page .holo-budget-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .crystal-analytics-page .holo-chart-area {
+    height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-analytics-card,
+  .crystal-analytics-page .holo-budget-item,
+  .crystal-analytics-page
+  .holo-progress-track > span {
+    transition: none;
+  }
+
+  .crystal-analytics-card:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,273 @@
+
+/* ==================================================
+   BUDGETBUDDY HOLO 3.0 — CRYSTAL EDITION
+   Advisor Intelligence Workspace
+   ================================================== */
+
+.crystal-advisor-hero {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: minmax(240px, 0.85fr)
+                         minmax(0, 1.15fr);
+  align-items: center;
+  gap: 36px;
+
+  min-height: 320px;
+  padding: 32px;
+
+  border: 1px solid rgba(212, 183, 125, 0.24);
+  border-radius: 28px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(212, 183, 125, 0.08),
+    rgba(40, 125, 112, 0.07),
+    rgba(255, 255, 255, 0.025)
+  );
+
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* INTELLIGENCE STAGE */
+
+.crystal-intelligence-stage {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  min-height: 260px;
+  perspective: 1000px;
+}
+
+/* ARCHITECTURAL PLATFORM */
+
+.crystal-intelligence-platform {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+
+  width: 170px;
+  height: 170px;
+
+  border: 1px solid rgba(212, 183, 125, 0.4);
+  border-radius: 14px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(212, 183, 125, 0.15),
+    rgba(40, 125, 112, 0.08)
+  );
+
+  transform:
+    translateX(-50%)
+    rotateX(65deg)
+    rotateZ(45deg);
+
+  box-shadow:
+    0 0 30px rgba(212, 183, 125, 0.12),
+    inset 0 0 25px rgba(212, 183, 125, 0.1);
+}
+
+/* FLOATING CRYSTAL */
+
+.crystal-intelligence-object {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 142px;
+  height: 142px;
+
+  transform-style: preserve-3d;
+
+  animation:
+    intelligence-float 5s ease-in-out infinite;
+}
+
+.crystal-intelligence-facet {
+  position: absolute;
+  inset: 0;
+
+  border: 2px solid rgba(212, 183, 125, 0.75);
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.28),
+    rgba(167, 206, 223, 0.16),
+    rgba(40, 125, 112, 0.22),
+    rgba(212, 183, 125, 0.16)
+  );
+
+  transform:
+    rotate(45deg)
+    rotateX(12deg);
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    inset 0 0 28px rgba(255, 255, 255, 0.12),
+    0 0 35px rgba(212, 183, 125, 0.2);
+}
+
+.crystal-intelligence-facet::before {
+  content: "";
+
+  position: absolute;
+  inset: 15px;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+}
+
+.crystal-intelligence-facet::after {
+  content: "";
+
+  position: absolute;
+  inset: 30px;
+
+  border: 1px solid rgba(212, 183, 125, 0.45);
+  border-radius: 5px;
+}
+
+/* INTELLIGENCE CORE */
+
+.crystal-intelligence-core {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  place-items: center;
+
+  width: 76px;
+  height: 76px;
+
+  border: 1px solid rgba(212, 183, 125, 0.5);
+  border-radius: 20px;
+
+  background: rgba(40, 125, 112, 0.2);
+
+  color: #d4b77d;
+
+  box-shadow:
+    0 0 25px rgba(212, 183, 125, 0.25),
+    inset 0 0 15px rgba(255, 255, 255, 0.1);
+
+  transition: transform 350ms ease;
+}
+
+.crystal-intelligence-stage:hover
+.crystal-intelligence-core {
+  transform: scale(1.12);
+}
+
+/* ADVISOR MESSAGE */
+
+.crystal-advisor-message {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+
+  min-width: 0;
+}
+
+.crystal-advisor-message h2 {
+  margin: 0;
+
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+}
+
+.crystal-advisor-message p {
+  max-width: 480px;
+  margin: 0;
+
+  font-size: 15px;
+  line-height: 1.8;
+  opacity: 0.75;
+}
+
+/* STATUS */
+
+.crystal-advisor-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 10px 15px;
+
+  border: 1px solid rgba(40, 125, 112, 0.3);
+  border-radius: 30px;
+
+  background: rgba(40, 125, 112, 0.08);
+
+  font-size: 11px;
+}
+
+.crystal-advisor-status span {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #49c7a7;
+
+  box-shadow: 0 0 10px rgba(73, 199, 167, 0.5);
+}
+
+/* ANIMATION */
+
+@keyframes intelligence-float {
+  0%, 100% {
+    transform: translateY(-8px) rotateY(-8deg);
+  }
+
+  50% {
+    transform: translateY(-25px) rotateY(8deg);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .crystal-advisor-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .crystal-advisor-message {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .crystal-advisor-hero {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .crystal-intelligence-stage {
+    min-height: 230px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-intelligence-object {
+    animation: none;
+  }
+
+  .crystal-intelligence-core {
+    transition: none;
+  }
+}

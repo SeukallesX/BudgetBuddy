@@ -1,0 +1,252 @@
+
+/* ==================================================
+   BUDGETBUDDY HOLO 3.0 — CRYSTAL EDITION
+   Crystal Savings Workspace
+   ================================================== */
+
+.crystal-savings-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+/* SAVINGS STAT CARDS */
+
+.crystal-savings-stat {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+
+  min-width: 0;
+  padding: 26px;
+
+  border: 1px solid rgba(212, 183, 125, 0.25);
+  border-radius: 24px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(212, 183, 125, 0.09),
+    rgba(40, 125, 112, 0.07),
+    rgba(255, 255, 255, 0.025)
+  );
+
+  backdrop-filter: blur(18px);
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.crystal-savings-stat:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(212, 183, 125, 0.5);
+
+  box-shadow:
+    0 14px 35px rgba(0, 0, 0, 0.08),
+    0 0 25px rgba(212, 183, 125, 0.08);
+}
+
+.crystal-savings-stat > svg {
+  color: #d4b77d;
+}
+
+.crystal-savings-stat > span {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.crystal-savings-stat > strong {
+  color: #49c7a7;
+
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+
+  overflow-wrap: anywhere;
+}
+
+.crystal-savings-stat > small {
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+/* OVERALL SAVINGS PROGRESS */
+
+.crystal-savings-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  padding: 28px;
+
+  border: 1px solid rgba(212, 183, 125, 0.24);
+  border-radius: 24px;
+
+  background: linear-gradient(
+    120deg,
+    rgba(40, 125, 112, 0.08),
+    rgba(212, 183, 125, 0.06)
+  );
+
+  box-sizing: border-box;
+}
+
+.crystal-savings-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.crystal-savings-progress-header h2 {
+  margin: 8px 0 0;
+
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.crystal-savings-progress-header > strong {
+  color: #d4b77d;
+
+  font-size: 32px;
+  font-weight: 650;
+}
+
+/* CRYSTAL PROGRESS TRACK */
+
+.crystal-savings-track {
+  position: relative;
+
+  width: 100%;
+  height: 12px;
+
+  border-radius: 20px;
+
+  background: rgba(128, 128, 128, 0.15);
+
+  overflow: hidden;
+}
+
+.crystal-savings-fill {
+  position: relative;
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    #287d70,
+    #49c7a7,
+    #d4b77d
+  );
+
+  box-shadow: 0 0 16px rgba(73, 199, 167, 0.3);
+
+  transition: width 700ms ease;
+}
+
+.crystal-savings-fill::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 80%
+  );
+
+  animation: crystal-savings-shine 4s infinite;
+}
+
+.crystal-savings-progress-label {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+/* EXISTING GOAL PANEL */
+
+.crystal-savings-page .holo-feature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  width: 100%;
+  min-width: 0;
+}
+
+.crystal-savings-page .holo-goal-panel {
+  width: 100%;
+  min-width: 0;
+
+  border-radius: 24px;
+  box-sizing: border-box;
+}
+
+/* ANIMATION */
+
+@keyframes crystal-savings-shine {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  60%, 100% {
+    transform: translateX(100%);
+  }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .crystal-savings-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .crystal-savings-stat {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .crystal-savings-progress {
+    padding: 20px;
+  }
+
+  .crystal-savings-progress-header h2 {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-savings-stat,
+  .crystal-savings-fill {
+    transition: none;
+  }
+
+  .crystal-savings-stat:hover {
+    transform: none;
+  }
+
+  .crystal-savings-fill::after {
+    animation: none;
+  }
+}

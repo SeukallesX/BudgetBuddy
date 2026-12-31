@@ -1,0 +1,237 @@
+
+/* ==================================================
+   BUDGETBUDDY HOLO 3.0 — CRYSTAL EDITION
+   Shared Page Architecture
+   ================================================== */
+
+.crystal-page {
+  --crystal-accent: #d4b77d;
+  --crystal-emerald: #287d70;
+
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  animation: crystal-page-reveal 450ms ease both;
+}
+
+/* PAGE INTRODUCTION */
+
+.crystal-page-intro {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  padding: 28px;
+  border-radius: 24px;
+
+  border: 1px solid rgba(212, 183, 125, 0.24);
+
+  background: linear-gradient(
+    125deg,
+    rgba(212, 183, 125, 0.08),
+    rgba(40, 125, 112, 0.06),
+    rgba(255, 255, 255, 0.025)
+  );
+
+  backdrop-filter: blur(20px);
+}
+
+.crystal-page-emblem {
+  display: grid;
+  place-items: center;
+
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+
+  border-radius: 22px;
+  border: 1px solid rgba(212, 183, 125, 0.35);
+
+  background: linear-gradient(
+    145deg,
+    rgba(212, 183, 125, 0.18),
+    rgba(212, 183, 125, 0.04)
+  );
+
+  color: var(--crystal-accent);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.crystal-page-intro-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.crystal-eyebrow {
+  display: block;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+
+  color: var(--crystal-accent);
+}
+
+.crystal-page-intro h1 {
+  margin: 8px 0;
+
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.crystal-page-intro p {
+  margin: 0;
+  max-width: 600px;
+
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: 0.72;
+}
+
+.crystal-page-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 14px;
+
+  border-radius: 30px;
+  border: 1px solid rgba(212, 183, 125, 0.25);
+
+  color: var(--crystal-accent);
+
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* PAGE SECTIONS */
+
+.crystal-page-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.crystal-page-section > * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.crystal-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.crystal-section-heading > svg {
+  color: var(--crystal-accent);
+  flex-shrink: 0;
+}
+
+.crystal-section-heading h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.crystal-section-heading p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+/* PAGE FOOTER */
+
+.crystal-page-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 18px 20px;
+
+  border-radius: 16px;
+  border: 1px solid rgba(212, 183, 125, 0.16);
+
+  background: rgba(212, 183, 125, 0.035);
+}
+
+.crystal-page-footer svg {
+  color: var(--crystal-accent);
+  flex-shrink: 0;
+}
+
+.crystal-page-footer p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  opacity: 0.7;
+}
+
+/* ANIMATION */
+
+@keyframes crystal-page-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .crystal-page-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .crystal-page {
+    gap: 22px;
+  }
+
+  .crystal-page-intro {
+    align-items: flex-start;
+    flex-direction: column;
+
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .crystal-page-emblem {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+  }
+
+  .crystal-section-heading h2 {
+    font-size: 17px;
+  }
+
+  .crystal-page-footer {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-page {
+    animation: none;
+  }
+}

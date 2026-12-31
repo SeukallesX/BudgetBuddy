@@ -1,10 +1,35 @@
 
 import {
-  useEffect,
   useMemo,
   useState,
   type FormEvent,
 } from "react";
+
+import {
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
+
+import {
+  VIEW_PATHS,
+  getViewFromPath,
+  type ViewName,
+} from "../components/layout/navigation";
+
+// HOLO 3.0 — SHARED FINANCIAL ENGINE
+
+import {
+  useFinance,
+  CATEGORY_BUDGETS,
+  money,
+  percent,
+  dateLabel,
+  dateTime,
+  newId,
+  getMonthKey,
+  type Transaction,
+  type ContributionType,
+} from "../context/FinanceContext";
 
 import {
   Activity,
@@ -50,7 +75,6 @@ import {
 } from "recharts";
 
 import AddTransactionModal, {
-  type EditableTransaction,
   type NewTransaction,
 } from "../components/AddTransactionModal";
 
@@ -61,12 +85,21 @@ import SavingsGoalModal, {
 
 import "../styles/holo-2.1-layout.css";
 
-import FinancialForecast from "../components/FinancialForecast";
+import FutureLab from "./FutureLab";
 import "../styles/holo-forecast.css";
-import FinancialHealth from "../components/FinancialHealth";
+import FinancialHealthPage from "./FinancialHealthPage";
 import "../styles/holo-health.css";
-import SmartRecommendations from "../components/SmartRecommendations";
+import Advisor from "./Advisor";
 import "../styles/holo-recommendations.css";
+import Analytics from "./Analytics";
+import Savings from "./Savings";
+import TransactionsPage from "./TransactionsPage";
+import WalletPage from "./WalletPage";
+import SettingsPage from "./SettingsPage";
+import Home from "./Home";
+
+import "../styles/holo-scenarios.css";
+import "../styles/holo-3.0-layout.css";
 import SavingsForecast from "../components/SavingsForecast";
 
 import HoloEffects, {
@@ -74,25 +107,9 @@ import HoloEffects, {
   useHolo,
 } from "../components/HoloEffects";
 
-type Transaction = EditableTransaction;
-type ContributionType = "deposit" | "withdrawal";
 type ChartPeriod = 3 | 6 | 12;
 type ChartMode = "both" | "income" | "expenses";
-type ViewName =
-  | "dashboard"
-  | "wallet"
-  | "transactions"
-  | "goals"
-  | "advisor"
-  | "settings";
 
-type Contribution = {
-  id: string;
-  goalId: string;
-  amount: number;
-  type: ContributionType;
-  createdAt: string;
-};
 
 type ChartPoint = {
   month: string;
@@ -102,177 +119,7 @@ type ChartPoint = {
   net: number;
 };
 
-const TRANSACTION_KEY = "budgetbuddy-transactions";
-const GOAL_KEY = "budgetbuddy-savings-goals";
-const CONTRIBUTION_KEY = "budgetbuddy-goal-contributions";
 
-const CATEGORY_BUDGETS: Record<string, number> = {
-  Food: 550,
-  Transportation: 400,
-  Entertainment: 300,
-  Housing: 1200,
-  Utilities: 350,
-  Shopping: 300,
-  Healthcare: 250,
-  Education: 400,
-  Savings: 500,
-  Other: 250,
-};
-
-const DEFAULT_TRANSACTIONS: Transaction[] = [
-  {
-    id: 1,
-    name: "Part-time income",
-    category: "Income",
-    date: "2026-07-01",
-    amount: 650,
-    type: "income",
-  },
-  {
-    id: 2,
-    name: "Groceries",
-    category: "Food",
-    date: "2026-07-02",
-    amount: 86,
-    type: "expense",
-  },
-  {
-    id: 3,
-    name: "Gas",
-    category: "Transportation",
-    date: "2026-07-03",
-    amount: 55,
-    type: "expense",
-  },
-];
-
-function money(value: number) {
-  return value.toLocaleString("en-US", {
-    style: "currency",
-    currency: "USD",
-  });
-}
-
-function dateLabel(value: string) {
-  const date = new Date(
-    /^\d{4}-\d{2}-\d{2}$/.test(value)
-      ? `${value}T00:00:00`
-      : value,
-  );
-
-  return Number.isNaN(date.getTime())
-    ? value
-    : date.toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      });
-}
-
-function dateTime(value: string) {
-  const time = new Date(value).getTime();
-  return Number.isFinite(time) ? time : 0;
-}
-
-function newId() {
-  return crypto.randomUUID();
-}
-
-function readSaved<T>(
-  key: string,
-  fallback: T,
-  validate: (value: unknown) => value is T,
-): T {
-  try {
-    const raw = localStorage.getItem(key);
-    if (raw === null) return fallback;
-
-    const value: unknown = JSON.parse(raw);
-    return validate(value) ? value : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function validTransactions(
-  value: unknown,
-): value is Transaction[] {
-  return (
-    Array.isArray(value) &&
-    value.every((item) => {
-      if (!item || typeof item !== "object") return false;
-
-      const t = item as Partial<Transaction>;
-
-      return (
-        typeof t.id === "number" &&
-        typeof t.name === "string" &&
-        typeof t.category === "string" &&
-        typeof t.date === "string" &&
-        typeof t.amount === "number" &&
-        Number.isFinite(t.amount) &&
-        t.amount > 0 &&
-        (t.type === "income" || t.type === "expense")
-      );
-    })
-  );
-}
-
-function validGoals(value: unknown): value is SavingsGoal[] {
-  return (
-    Array.isArray(value) &&
-    value.every((item) => {
-      if (!item || typeof item !== "object") return false;
-
-      const g = item as Partial<SavingsGoal>;
-
-      return (
-        typeof g.id === "string" &&
-        typeof g.name === "string" &&
-        typeof g.targetAmount === "number" &&
-        Number.isFinite(g.targetAmount) &&
-        g.targetAmount > 0 &&
-        typeof g.savedAmount === "number" &&
-        Number.isFinite(g.savedAmount) &&
-        g.savedAmount >= 0 &&
-        typeof g.deadline === "string" &&
-        typeof g.createdAt === "string"
-      );
-    })
-  );
-}
-
-function validContributions(
-  value: unknown,
-): value is Contribution[] {
-  return (
-    Array.isArray(value) &&
-    value.every((item) => {
-      if (!item || typeof item !== "object") return false;
-
-      const c = item as Partial<Contribution>;
-
-      return (
-        typeof c.id === "string" &&
-        typeof c.goalId === "string" &&
-        typeof c.amount === "number" &&
-        Number.isFinite(c.amount) &&
-        c.amount > 0 &&
-        (c.type === "deposit" ||
-          c.type === "withdrawal") &&
-        typeof c.createdAt === "string"
-      );
-    })
-  );
-}
-
-function percent(value: number, total: number) {
-  return total > 0 ? (value / total) * 100 : 0;
-}
-
-function getMonthKey(value: string) {
-  return value.slice(0, 7);
-}
 
 function HoloOrb({ small = false }: { small?: boolean }) {
   return (
@@ -296,27 +143,36 @@ function DashboardContent() {
   const { settings, updateSettings, resetSettings } =
     useHolo();
 
-  const [transactions, setTransactions] = useState<
-    Transaction[]
-  >(() =>
-    readSaved(
-      TRANSACTION_KEY,
-      DEFAULT_TRANSACTIONS,
-      validTransactions,
-    ),
-  );
+  // ==========================================
+  // HOLO 3.0 — SHARED FINANCIAL STATE
+  // ==========================================
 
-  const [goals, setGoals] = useState<SavingsGoal[]>(() =>
-    readSaved(GOAL_KEY, [], validGoals),
-  );
+  const {
+    transactions,
+    setTransactions,
 
-  const [contributions, setContributions] = useState<
-    Contribution[]
-  >(() =>
-    readSaved(CONTRIBUTION_KEY, [], validContributions),
-  );
+    goals,
+    setGoals,
 
-  const [view, setView] = useState<ViewName>("dashboard");
+    contributions,
+    setContributions,
+
+    totals,
+    totalGoalSavings,
+  } = useFinance();
+
+  // ==========================================
+  // HOLO 3.0 — ROUTER NAVIGATION
+  // ==========================================
+
+  const location = useLocation();
+  const routerNavigate = useNavigate();
+
+  const view = getViewFromPath(location.pathname);
+
+  const setView = (nextView: ViewName) => {
+    routerNavigate(VIEW_PATHS[nextView]);
+  };
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const [search, setSearch] = useState("");
@@ -357,52 +213,6 @@ function DashboardContent() {
   const [showAllActivity, setShowAllActivity] =
     useState(false);
 
-  useEffect(() => {
-    localStorage.setItem(
-      TRANSACTION_KEY,
-      JSON.stringify(transactions),
-    );
-  }, [transactions]);
-
-  useEffect(() => {
-    localStorage.setItem(
-      GOAL_KEY,
-      JSON.stringify(goals),
-    );
-  }, [goals]);
-
-  useEffect(() => {
-    localStorage.setItem(
-      CONTRIBUTION_KEY,
-      JSON.stringify(contributions),
-    );
-  }, [contributions]);
-
-  const totals = useMemo(() => {
-    const income = transactions.reduce(
-      (sum, t) =>
-        sum + (t.type === "income" ? t.amount : 0),
-      0,
-    );
-
-    const expenses = transactions.reduce(
-      (sum, t) =>
-        sum + (t.type === "expense" ? t.amount : 0),
-      0,
-    );
-
-    return {
-      income,
-      expenses,
-      balance: income - expenses,
-      surplus: income - expenses,
-    };
-  }, [transactions]);
-
-  const totalGoalSavings = goals.reduce(
-    (sum, g) => sum + g.savedAmount,
-    0,
-  );
 
   const selectedGoal =
     goals.find((g) => g.id === selectedGoalId) ??
@@ -908,7 +718,7 @@ function DashboardContent() {
   const navItems = [
     {
       id: "dashboard" as const,
-      label: "Dashboard",
+      label: "Home",
       icon: LayoutDashboard,
     },
     {
@@ -923,8 +733,23 @@ function DashboardContent() {
     },
     {
       id: "goals" as const,
-      label: "Savings Goals",
+      label: "Savings",
       icon: Target,
+    },
+    {
+      id: "analytics" as const,
+      label: "Analytics",
+      icon: BarChart3,
+    },
+    {
+      id: "health" as const,
+      label: "Financial Health",
+      icon: ShieldCheck,
+    },
+    {
+      id: "future" as const,
+      label: "Future Lab",
+      icon: TrendingUp,
     },
     {
       id: "advisor" as const,
@@ -933,20 +758,32 @@ function DashboardContent() {
     },
     {
       id: "settings" as const,
-      label: "Holo Settings",
+      label: "Settings",
       icon: Settings,
     },
   ];
 
+  // ==========================================
+  // HOLO 3.0 — Dedicated Page Visibility
+  // ==========================================
+
   const showOverview = view === "dashboard";
-  const showWallet = showOverview || view === "wallet";
-  const showAnalytics = showOverview || view === "wallet";
-  const showGoals = showOverview || view === "goals";
-  const showTransactions =
-    showOverview || view === "transactions";
-  const showInsights = showOverview || view === "advisor";
-  const showActivity =
-    showOverview || view === "transactions";
+
+  const showWallet = view === "wallet";
+
+  const showAnalytics = view === "analytics";
+
+  const showGoals = view === "goals";
+
+  const showTransactions = view === "transactions";
+
+  const showInsights = view === "advisor";
+
+  const showActivity = view === "transactions";
+
+  const showHealth = view === "health";
+
+  const showFuture = view === "future";
 
   return (
     <div className="app-shell holo-shell">
@@ -971,7 +808,7 @@ function DashboardContent() {
 
           <div>
             <strong>BudgetBuddy</strong>
-            <span>Holo 2.1 · Smart Wallet</span>
+            <span>Holo 3.0 · Crystal Edition</span>
           </div>
         </div>
 
@@ -1024,7 +861,7 @@ function DashboardContent() {
             </button>
 
             <div className="page-heading">
-              <p>BudgetBuddy · Holographic Interface</p>
+              <p>BudgetBuddy · Crystal Edition</p>
 
               <h1>
                 {navItems.find((item) => item.id === view)
@@ -1055,10 +892,17 @@ function DashboardContent() {
         </header>
 
         <div className={`holo-content holo-page-${view}`}>
+          
+          {/* HOLO 3.0 — CRYSTAL HOME */}
+
+          {showOverview && <Home />}
+          {/* HOLO 3.0 — CRYSTAL WALLET */}
+
           {showWallet && (
-            <section className="holo-hero-grid">
-              <TiltCard className="holo-wallet-card">
-                <div className="wallet-card-top">
+            <WalletPage>
+              <section className="holo-hero-grid">
+                <TiltCard className="holo-wallet-card">
+                  <div className="wallet-card-top">
                   <span>
                     <Wallet size={19} />
                     BUDGETBUDDY / DIGITAL WALLET
@@ -1147,9 +991,10 @@ function DashboardContent() {
                 </div>
               </div>
             </section>
+            </WalletPage>
           )}
 
-          {(showOverview || view === "wallet") && (
+          {showOverview && (
             <section className="holo-stat-grid">
               {[
                 {
@@ -1205,10 +1050,11 @@ function DashboardContent() {
             </section>
           )}
 
-          {(showAnalytics || showGoals) && (
-            <section className="holo-feature-grid">
-              {showAnalytics && (
-                <article className="holo-panel holo-chart-panel">
+{/* HOLO 3.0 — ANALYTICS WORKSPACE */}
+
+{showAnalytics && (
+  <Analytics>
+    <article className="holo-panel holo-chart-panel">
                   <div className="holo-panel-header">
                     <div>
                       <span className="holo-eyebrow">
@@ -1448,14 +1294,18 @@ function DashboardContent() {
                             type="monotone"
                           />
                         )}
-                      </ComposedChart>
-                    </ResponsiveContainer>
-                  </div>
-                </article>
-              )}
+                    </ComposedChart>
+                  </ResponsiveContainer>
+                </div>
+              </article>
+            </Analytics>
+          )}
 
-              {showGoals && (
-                <article className="holo-panel holo-goal-panel">
+              {/* HOLO 3.0 — SAVINGS WORKSPACE */}
+
+          {showGoals && (
+            <Savings>
+              <article className="holo-panel holo-goal-panel">
                   <div className="holo-panel-header">
                     <div>
                       <span className="holo-eyebrow">
@@ -1664,33 +1514,22 @@ function DashboardContent() {
                     </>
                   )}
                 </article>
-              )}
-            </section>
+            </Savings>
           )}
 
-          {/* PHASE 4B — FINANCIAL FORECASTING */}
-          {showOverview && (
-            <FinancialForecast
-              transactions={transactions}
-            />
-          )}
-          {/* PHASE 4B.3 — FINANCIAL HEALTH MONITOR */}
+          {/* HOLO 3.0 — FUTURE LAB */}
 
-          {showInsights && (
-            <FinancialHealth
-              transactions={transactions}
-              categoryBudgets={CATEGORY_BUDGETS}
-            />
-          )}
-          {/* PHASE 4B.4 — SMART RECOMMENDATIONS */}
+          {/* HOLO 3.0 — FUTURE LAB */}
 
-          {showInsights && (
-            <SmartRecommendations
-              transactions={transactions}
-              goals={goals}
-              categoryBudgets={CATEGORY_BUDGETS}
-            />
-          )}
+          {showFuture && <FutureLab />}
+
+          {/* HOLO 3.0 — FINANCIAL HEALTH */}
+
+          {showHealth && <FinancialHealthPage />}
+
+          {/* HOLO 3.0 — AI ADVISOR */}
+
+          {showInsights && <Advisor />}
           {showInsights && (
             <section className="holo-panel holo-insights-panel">
               <div className="holo-panel-header">
@@ -1745,8 +1584,11 @@ function DashboardContent() {
             </section>
           )}
 
+          {/* HOLO 3.0 — CRYSTAL LEDGER */}
+
           {showTransactions && (
-            <section className="holo-panel holo-transactions-panel">
+            <TransactionsPage>
+              <section className="holo-panel holo-transactions-panel">
               <div className="holo-panel-header">
                 <div>
                   <span className="holo-eyebrow">
@@ -1937,20 +1779,20 @@ function DashboardContent() {
                 )}
               </div>
 
-              {view === "dashboard" &&
-                filteredTransactions.length > 5 && (
-                  <button
-                    type="button"
-                    className="holo-link"
-                    onClick={() =>
-                      navigate("transactions")
-                    }
-                  >
-                    View all transactions
-                    <ChevronRight size={17} />
-                  </button>
-                )}
+              {view !== "transactions" && filteredTransactions.length > 5 && (
+                <button
+                  type="button"
+                  className="holo-link"
+                  onClick={() =>
+                    navigate("transactions")
+                  }
+                >
+                  View all transactions
+                  <ChevronRight size={17} />
+                </button>
+              )}
             </section>
+            </TransactionsPage>
           )}
 
           {showActivity && (
@@ -2038,97 +1880,27 @@ function DashboardContent() {
             </section>
           )}
 
-          {showOverview && (
-            <section className="holo-panel holo-budget-panel">
-              <div className="holo-panel-header">
-                <div>
-                  <span className="holo-eyebrow">
-                    SPENDING BREAKDOWN
-                  </span>
-                  <h2>Budget categories</h2>
-                </div>
+          {showAnalytics && (
+            <Analytics>
 
-                <BarChart3
-                  size={21}
-                  color="#37e8ff"
-                />
-              </div>
+              <article className="holo-panel holo-chart-panel">
+                {/* Your existing chart code */}
+              </article>
 
-              {categorySpending.length > 0 && (
-                <div className="holo-spending-summary">
-                  <div>
-                    <small>Recorded expenses</small>
-                    <strong>{money(totals.expenses)}</strong>
-                  </div>
-                  <div>
-                    <small>Largest spending category</small>
-                    <strong>{categorySpending[0].category}</strong>
-                    <span>{percent(categorySpending[0].spent, totals.expenses).toFixed(1)}% of all recorded expenses</span>
-                  </div>
-                  <div>
-                    <small>Categories over limit</small>
-                    <strong>{categorySpending.filter((item) => item.over).length}</strong>
-                  </div>
-                </div>
+              {showAnalytics && (
+                <section className="holo-panel holo-budget-panel">
+                  {/* Your existing budget code */}
+                </section>
               )}
-              {categorySpending.length === 0 ? (
-                <div className="holo-empty">
-                  No expense categories yet.
-                </div>
-              ) : (
-                <div className="holo-budget-grid">
-                  {categorySpending
-                    .slice(0, 6)
-                    .map((item) => (
-                      <div
-                        className="holo-budget-item"
-                        key={item.category}
-                      >
-                        <div className="holo-budget-top">
-                          <strong>
-                            {item.category}
-                          </strong>
 
-                          <span>
-                            {money(item.spent)} /{" "}
-                            {money(item.budget)}
-                          </span>
-                        </div>
-
-                        <div className="holo-progress-track">
-                          <span
-                            className={
-                              item.over
-                                ? "over-budget"
-                                : ""
-                            }
-                            style={{
-                              width: `${Math.min(
-                                100,
-                                item.used,
-                              )}%`,
-                            }}
-                          />
-                        </div>
-
-                        <small>
-                          {Math.round(
-                            item.used,
-                          )}
-                          % used · {percent(item.spent, totals.expenses).toFixed(1)}% of recorded expenses
-                          {item.over
-                            ? " · Over budget"
-                            : ""}
-                        </small>
-                      </div>
-                    ))}
-                </div>
-              )}
-            </section>
+            </Analytics>
           )}
 
+          {/* HOLO 3.0 — CRYSTAL CONTROL STUDIO */}
+
           {view === "settings" && (
-            <section className="holo-panel holo-settings-panel">
+            <SettingsPage>
+              <section className="holo-panel holo-settings-panel">
               <div className="holo-panel-header">
                 <div>
                   <span className="holo-eyebrow">
@@ -2276,6 +2048,7 @@ function DashboardContent() {
                 preferences take priority.
               </p>
             </section>
+            </SettingsPage>
           )}
         </div>
       </main>

@@ -1,0 +1,274 @@
+
+/* ==================================================
+   BUDGETBUDDY HOLO 3.0 — CRYSTAL EDITION
+   Crystal Wallet Workspace
+   ================================================== */
+
+.crystal-wallet-overview {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+
+  min-height: 260px;
+  padding: 40px;
+
+  border: 1px solid rgba(212, 183, 125, 0.3);
+  border-radius: 30px;
+
+  background: linear-gradient(
+    125deg,
+    rgba(40, 125, 112, 0.16),
+    rgba(167, 206, 223, 0.07),
+    rgba(212, 183, 125, 0.12)
+  );
+
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* WALLET BALANCE */
+
+.crystal-wallet-balance {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+
+  min-width: 0;
+}
+
+.crystal-wallet-balance > strong {
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+
+  overflow-wrap: anywhere;
+}
+
+.wallet-balance-positive {
+  color: #49c7a7;
+}
+
+.wallet-balance-negative {
+  color: #e78c86;
+}
+
+.wallet-expense {
+  color: #d4b77d;
+}
+
+.crystal-wallet-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* FLOATING CRYSTAL EMBLEM */
+
+.crystal-wallet-emblem {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 160px;
+  height: 160px;
+  flex-shrink: 0;
+
+  margin: 25px;
+
+  color: #d4b77d;
+
+  animation: crystal-wallet-float 6s ease-in-out infinite;
+}
+
+.crystal-wallet-facet,
+.crystal-wallet-facet-inner {
+  position: absolute;
+
+  border: 1px solid rgba(212, 183, 125, 0.6);
+  border-radius: 20px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.15),
+    rgba(40, 125, 112, 0.2),
+    rgba(212, 183, 125, 0.1)
+  );
+
+  transform: rotate(45deg);
+
+  box-shadow:
+    inset 0 0 30px rgba(255, 255, 255, 0.08),
+    0 0 30px rgba(212, 183, 125, 0.12);
+
+  transition: transform 600ms ease;
+}
+
+.crystal-wallet-facet {
+  inset: 0;
+}
+
+.crystal-wallet-facet-inner {
+  inset: 24px;
+  border-radius: 14px;
+}
+
+.crystal-wallet-emblem > svg {
+  position: relative;
+  z-index: 1;
+
+  filter: drop-shadow(
+    0 0 12px rgba(212, 183, 125, 0.4)
+  );
+}
+
+.crystal-wallet-emblem:hover
+.crystal-wallet-facet {
+  transform: rotate(135deg) scale(1.06);
+}
+
+.crystal-wallet-emblem:hover
+.crystal-wallet-facet-inner {
+  transform: rotate(-45deg);
+}
+
+/* CASH FLOW SUMMARY */
+
+.crystal-wallet-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+
+  width: 100%;
+}
+
+.crystal-wallet-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+
+  min-width: 0;
+  padding: 26px;
+
+  border: 1px solid rgba(212, 183, 125, 0.24);
+  border-radius: 24px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(212, 183, 125, 0.07),
+    rgba(40, 125, 112, 0.05)
+  );
+
+  box-sizing: border-box;
+
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease;
+}
+
+.crystal-wallet-stat:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 183, 125, 0.5);
+}
+
+.crystal-wallet-stat > svg {
+  color: #d4b77d;
+}
+
+.crystal-wallet-stat > span {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.crystal-wallet-stat > strong {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+
+  overflow-wrap: anywhere;
+}
+
+/* EXISTING WALLET LAYOUT */
+
+.crystal-wallet-page .holo-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* ANIMATION */
+
+@keyframes crystal-wallet-float {
+  0%, 100% {
+    transform: translateY(0) rotateY(-8deg);
+  }
+
+  50% {
+    transform: translateY(-16px) rotateY(8deg);
+  }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .crystal-wallet-overview {
+    flex-direction: column-reverse;
+    align-items: center;
+
+    padding: 28px;
+  }
+
+  .crystal-wallet-balance {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .crystal-wallet-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .crystal-wallet-overview {
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  .crystal-wallet-emblem {
+    width: 120px;
+    height: 120px;
+  }
+
+  .crystal-wallet-stat {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-wallet-emblem {
+    animation: none;
+  }
+
+  .crystal-wallet-facet,
+  .crystal-wallet-facet-inner,
+  .crystal-wallet-stat {
+    transition: none;
+  }
+
+  .crystal-wallet-stat:hover {
+    transform: none;
+  }
+}

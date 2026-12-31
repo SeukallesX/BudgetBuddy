@@ -1,0 +1,552 @@
+
+/* ==================================================
+   BUDGETBUDDY HOLO 3.0 — CRYSTAL EDITION
+   Crystal Home Environment
+   ================================================== */
+
+.crystal-home {
+  --crystal-emerald: #287d70;
+  --crystal-gold: #b49a65;
+  --crystal-glacier: #a7cedf;
+  --crystal-ink: #263e38;
+  --crystal-muted: #657b72;
+
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  width: 100%;
+  min-width: 0;
+  padding: 32px;
+
+  color: var(--crystal-ink);
+
+  background:
+    radial-gradient(
+      ellipse at 90% 5%,
+      rgba(167, 206, 223, 0.35),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 5% 80%,
+      rgba(212, 183, 125, 0.2),
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      #fafbf8,
+      #edf3ef,
+      #f5f0e5
+    );
+
+  border: 1px solid rgba(180, 154, 101, 0.25);
+  border-radius: 32px;
+
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+.crystal-home *,
+.crystal-home *::before,
+.crystal-home *::after {
+  box-sizing: border-box;
+}
+
+/* WELCOME */
+
+.crystal-home-welcome {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.crystal-home-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #8b7447;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.crystal-home-welcome h1 {
+  margin: 14px 0 10px;
+
+  color: var(--crystal-ink);
+
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+
+.crystal-home-welcome p {
+  margin: 0;
+
+  color: var(--crystal-muted);
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.crystal-home-edition {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  flex-shrink: 0;
+
+  padding: 12px 16px;
+
+  color: #8b7447;
+  background: rgba(255, 255, 255, 0.65);
+
+  border: 1px solid rgba(180, 154, 101, 0.3);
+  border-radius: 30px;
+
+  font-size: 12px;
+}
+
+/* HERO ENVIRONMENT */
+
+.crystal-home-hero {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.35fr);
+
+  align-items: center;
+  gap: 28px;
+
+  padding: 28px;
+
+  border: 1px solid rgba(180, 154, 101, 0.24);
+  border-radius: 28px;
+
+  background: rgba(255, 255, 255, 0.48);
+
+  box-shadow:
+    0 16px 50px rgba(38, 62, 56, 0.05);
+}
+
+.crystal-home-information {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+
+  min-width: 0;
+  padding: 12px;
+}
+
+.crystal-home-information h2 {
+  margin: 0;
+
+  color: var(--crystal-ink);
+
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.crystal-home-information p {
+  margin: 0;
+
+  color: var(--crystal-muted);
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* LIVE FINANCIAL BALANCE */
+
+.crystal-home-balance {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  width: 100%;
+  margin-top: 12px;
+}
+
+.crystal-home-balance > span {
+  color: var(--crystal-muted);
+  font-size: 13px;
+}
+
+.crystal-home-balance > strong {
+  color: var(--crystal-emerald);
+
+  font-size: clamp(34px, 4vw, 56px);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+
+  overflow-wrap: anywhere;
+}
+
+.crystal-home-balance > strong.negative {
+  color: #ae5548;
+}
+
+.crystal-home-cashflow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  width: 100%;
+  padding: 20px 0;
+
+  border-top: 1px solid rgba(40, 125, 112, 0.15);
+}
+
+.crystal-home-cashflow > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.crystal-home-cashflow span {
+  color: var(--crystal-muted);
+  font-size: 12px;
+}
+
+.crystal-home-cashflow strong {
+  color: var(--crystal-ink);
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+/* PRIMARY ACTION */
+
+.crystal-home-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 15px 22px;
+
+  border: 1px solid transparent;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    #287d70,
+    #195e53
+  );
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.crystal-home-primary:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 24px rgba(40, 125, 112, 0.22);
+}
+
+/* 3D CRYSTAL DISPLAY */
+
+.crystal-home-visual {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.crystal-home-visual .crystal-vault-scene {
+  height: 480px;
+
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+.crystal-home-visual-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  pointer-events: none;
+}
+
+.crystal-home-visual-top > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 8px 12px;
+
+  color: #287d70;
+  background: rgba(255, 255, 255, 0.8);
+
+  border-radius: 20px;
+
+  font-size: 11px;
+}
+
+.crystal-live-dot {
+  width: 7px;
+  height: 7px;
+
+  background: #287d70;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 10px rgba(40, 125, 112, 0.4);
+}
+
+.crystal-motion-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 9px 12px;
+
+  border: 1px solid rgba(180, 154, 101, 0.3);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--crystal-ink);
+
+  font-size: 11px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* LAZY LOADING */
+
+.crystal-home-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  height: 480px;
+
+  border-radius: 24px;
+
+  color: var(--crystal-emerald);
+  background: rgba(167, 206, 223, 0.12);
+
+  font-size: 13px;
+}
+
+/* FINANCIAL DESTINATIONS */
+
+.crystal-home-destinations {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.crystal-home-section-heading h2 {
+  margin: 10px 0 0;
+
+  color: var(--crystal-ink);
+
+  font-size: 26px;
+  letter-spacing: -0.035em;
+}
+
+.crystal-home-destination-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.crystal-destination {
+  --destination-accent: #287d70;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+
+  min-width: 0;
+  padding: 24px;
+
+  border: 1px solid rgba(180, 154, 101, 0.24);
+  border-radius: 22px;
+
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--crystal-ink);
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.crystal-destination.gold {
+  --destination-accent: #967b43;
+}
+
+.crystal-destination.glacier {
+  --destination-accent: #527f95;
+}
+
+.crystal-destination:hover {
+  transform: translateY(-6px);
+
+  border-color: var(--destination-accent);
+
+  box-shadow:
+    0 14px 28px rgba(38, 62, 56, 0.08);
+}
+
+.crystal-destination-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  color: var(--destination-accent);
+}
+
+.crystal-destination-icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  border: 1px solid rgba(180, 154, 101, 0.24);
+  border-radius: 15px;
+
+  background: rgba(212, 183, 125, 0.1);
+
+  transition: transform 300ms ease;
+}
+
+.crystal-destination:hover
+.crystal-destination-icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.crystal-destination h3 {
+  margin: 4px 0 0;
+  font-size: 18px;
+}
+
+.crystal-destination p {
+  margin: 0;
+
+  color: var(--crystal-muted);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.crystal-destination strong {
+  margin-top: 6px;
+
+  color: var(--destination-accent);
+
+  font-size: 23px;
+  letter-spacing: -0.035em;
+
+  overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+.crystal-home-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  color: var(--crystal-muted);
+
+  font-size: 11px;
+  text-align: center;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.crystal-home button:focus-visible {
+  outline: 2px solid #287d70;
+  outline-offset: 4px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+  .crystal-home-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .crystal-home-visual {
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .crystal-home {
+    padding: 18px;
+    gap: 24px;
+    border-radius: 24px;
+  }
+
+  .crystal-home-welcome {
+    flex-direction: column;
+  }
+
+  .crystal-home-hero {
+    padding: 14px;
+    gap: 20px;
+  }
+
+  .crystal-home-visual .crystal-vault-scene,
+  .crystal-home-loading {
+    height: 360px;
+  }
+
+  .crystal-home-destination-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-home *,
+  .crystal-home *::before,
+  .crystal-home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .crystal-destination:hover,
+  .crystal-home-primary:hover,
+  .crystal-destination:hover
+  .crystal-destination-icon {
+    transform: none;
+  }
+}

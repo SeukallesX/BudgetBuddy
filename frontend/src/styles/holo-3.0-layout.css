@@ -1,0 +1,336 @@
+
+/* ==================================================
+   BUDGETBUDDY HOLO 3.0 — CRYSTAL EDITION
+   Phase 1.1: Layout Foundation
+   ================================================== */
+
+.holo-shell {
+  --crystal-page-gap: 28px;
+  --crystal-panel-radius: 24px;
+  --crystal-content-width: 1440px;
+}
+
+/* ==================================================
+   MAIN WORKSPACE
+   ================================================== */
+
+.holo-shell .holo-main {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.holo-shell .holo-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--crystal-page-gap);
+  width: 100%;
+  max-width: var(--crystal-content-width);
+  min-width: 0;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.holo-shell .holo-content > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* ==================================================
+   DEDICATED PAGE WORKSPACES
+   ================================================== */
+
+.holo-page-dashboard,
+.holo-page-wallet,
+.holo-page-transactions,
+.holo-page-goals,
+.holo-page-analytics,
+.holo-page-health,
+.holo-page-future,
+.holo-page-advisor,
+.holo-page-settings {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==================================================
+   SIDEBAR NAVIGATION
+   ================================================== */
+
+.holo-shell .holo-sidebar {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.holo-sidebar .sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.holo-sidebar .nav-item {
+  min-height: 44px;
+  flex-shrink: 0;
+  text-align: left;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.holo-sidebar .nav-item:hover {
+  transform: translateX(3px);
+}
+
+.holo-sidebar .nav-item.active {
+  font-weight: 600;
+}
+
+.holo-sidebar .sidebar-bottom {
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+/* ==================================================
+   PAGE HEADER
+   ================================================== */
+
+.holo-shell .holo-topbar {
+  min-width: 0;
+  gap: 20px;
+}
+
+.holo-topbar-left {
+  min-width: 0;
+}
+
+.holo-topbar .page-heading h1 {
+  font-size: clamp(24px, 3vw, 36px);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.holo-topbar .topbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==================================================
+   HOME — FINANCIAL SUMMARY
+   ================================================== */
+
+.holo-page-dashboard .holo-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.holo-page-dashboard .holo-stat-card {
+  min-width: 0;
+  min-height: 150px;
+  border-radius: var(--crystal-panel-radius);
+}
+
+/* ==================================================
+   WALLET
+   ================================================== */
+
+.holo-page-wallet .holo-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.holo-page-wallet .holo-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* ==================================================
+   ANALYTICS & SAVINGS
+   ================================================== */
+
+.holo-shell .holo-feature-grid.holo-feature-single {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+.holo-feature-grid.holo-feature-single > * {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.holo-page-analytics .holo-chart-area {
+  width: 100%;
+  min-width: 0;
+  height: clamp(300px, 35vw, 420px);
+}
+
+.holo-page-analytics .holo-budget-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.holo-page-goals .holo-goal-panel {
+  width: 100%;
+}
+
+.holo-page-goals .holo-goal-center {
+  padding-block: 24px;
+}
+
+/* ==================================================
+   FULL-WIDTH FINANCIAL COMPONENTS
+   ================================================== */
+
+.holo-content .holo-chart-panel,
+.holo-content .holo-goal-panel,
+.holo-content .holo-budget-panel,
+.holo-content .holo-health-panel,
+.holo-content .holo-forecast-panel,
+.holo-content .holo-scenario-panel,
+.holo-content .holo-recommendations-panel,
+.holo-content .holo-insights-panel,
+.holo-content .holo-transactions-panel,
+.holo-content .holo-activity-panel,
+.holo-content .holo-settings-panel {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border-radius: var(--crystal-panel-radius);
+}
+
+/* ==================================================
+   PAGE ENTRANCE ANIMATION
+   ================================================== */
+
+.holo-content > section,
+.holo-content > article {
+  animation: crystal-page-enter 400ms ease both;
+}
+
+@keyframes crystal-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================================================
+   KEYBOARD ACCESSIBILITY
+   ================================================== */
+
+.holo-shell button:focus-visible,
+.holo-shell input:focus-visible,
+.holo-shell select:focus-visible {
+  outline: 2px solid #d4b77d;
+  outline-offset: 4px;
+}
+
+/* ==================================================
+   TABLET
+   ================================================== */
+
+@media (max-width: 1200px) {
+  .holo-page-dashboard .holo-stat-grid,
+  .holo-page-wallet .holo-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .holo-page-analytics .holo-budget-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .holo-page-wallet .holo-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==================================================
+   MOBILE
+   ================================================== */
+
+@media (max-width: 768px) {
+  .holo-shell {
+    --crystal-page-gap: 16px;
+    --crystal-panel-radius: 18px;
+  }
+
+  .holo-shell .holo-topbar {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .holo-topbar .topbar-actions {
+    gap: 8px;
+  }
+
+  .holo-page-dashboard .holo-stat-grid,
+  .holo-page-wallet .holo-stat-grid {
+    gap: 12px;
+  }
+
+  .holo-feature-grid.holo-feature-single {
+    gap: 16px;
+  }
+
+  .holo-page-analytics .holo-budget-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .holo-page-analytics .holo-chart-area {
+    height: 300px;
+  }
+
+  .holo-sidebar .nav-item:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .holo-page-dashboard .holo-stat-grid,
+  .holo-page-wallet .holo-stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .holo-page-dashboard .holo-stat-card {
+    min-height: 120px;
+  }
+}
+
+/* ==================================================
+   REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-content > section,
+  .holo-content > article {
+    animation: none;
+  }
+
+  .holo-sidebar .nav-item {
+    transition: none;
+  }
+
+  .holo-sidebar .nav-item:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,537 @@
+
+/* ==========================================
+   BudgetBuddy Holo 2.1
+   Phase 4B.5 — Financial Scenario Lab
+   ========================================== */
+
+.holo-scenario-panel {
+  min-width: 0;
+  grid-column: 1 / -1;
+}
+
+/* Introduction */
+
+.holo-scenario-intro {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 24px;
+  margin: 20px 0;
+  border: 1px solid rgba(55, 232, 255, 0.18);
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(55, 232, 255, 0.06),
+    rgba(136, 107, 255, 0.08)
+  );
+}
+
+.holo-scenario-orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid rgba(55, 232, 255, 0.5);
+  color: #37e8ff;
+  background: radial-gradient(
+    circle,
+    rgba(55, 232, 255, 0.18),
+    rgba(136, 107, 255, 0.05)
+  );
+  box-shadow:
+    0 0 25px rgba(55, 232, 255, 0.15),
+    inset 0 0 20px rgba(55, 232, 255, 0.08);
+}
+
+.holo-scenario-orb::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 1px dashed rgba(55, 232, 255, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: scenario-orbit 18s linear infinite;
+}
+
+@keyframes scenario-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.holo-scenario-intro strong {
+  font-size: 1.1rem;
+  color: #f3f8ff;
+}
+
+.holo-scenario-intro p {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #91a8c6;
+}
+
+/* Historical baseline notice */
+
+.holo-scenario-data-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(55, 232, 255, 0.13);
+  border-radius: 13px;
+  background: rgba(55, 232, 255, 0.04);
+  color: #37e8ff;
+}
+
+.holo-scenario-data-notice > svg {
+  flex-shrink: 0;
+}
+
+.holo-scenario-data-notice strong {
+  font-size: 0.85rem;
+}
+
+.holo-scenario-data-notice p {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #91a8c6;
+}
+
+/* Toolbar */
+
+.holo-scenario-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.holo-scenario-period,
+.holo-scenario-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.holo-scenario-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border: 1px solid rgba(110, 130, 180, 0.2);
+  border-radius: 10px;
+  color: #91a8c6;
+  background: rgba(14, 26, 48, 0.6);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.holo-scenario-toolbar button:not(:disabled):hover,
+.holo-scenario-toolbar button.selected {
+  color: #37e8ff;
+  border-color: rgba(55, 232, 255, 0.5);
+  background: rgba(55, 232, 255, 0.08);
+  box-shadow: 0 0 14px rgba(55, 232, 255, 0.08);
+}
+
+.holo-scenario-toolbar button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.holo-scenario-toolbar button:focus-visible {
+  outline: 2px solid #37e8ff;
+  outline-offset: 3px;
+}
+
+/* Section headings */
+
+.holo-scenario-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 16px;
+  color: #37e8ff;
+}
+
+.holo-scenario-section-title h3 {
+  margin: 0;
+  color: #f3f8ff;
+  font-size: 1rem;
+}
+
+/* Simulation controls */
+
+.holo-scenario-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.holo-scenario-control {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid rgba(110, 130, 180, 0.15);
+  border-radius: 15px;
+  background: rgba(14, 26, 48, 0.45);
+}
+
+.holo-scenario-control > span {
+  color: #f3f8ff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.holo-scenario-control > small {
+  color: #91a8c6;
+  font-size: 0.73rem;
+  line-height: 1.5;
+}
+
+.holo-scenario-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 10px 12px;
+  border: 1px solid rgba(55, 232, 255, 0.17);
+  border-radius: 10px;
+  background: rgba(8, 18, 34, 0.55);
+}
+
+.holo-scenario-input:focus-within {
+  border-color: #37e8ff;
+  box-shadow: 0 0 12px rgba(55, 232, 255, 0.12);
+}
+
+.holo-scenario-input > span {
+  color: #37e8ff;
+  font-size: 0.85rem;
+}
+
+.holo-scenario-input input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  color: #f3f8ff;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+}
+
+/* Chart */
+
+.holo-scenario-chart-panel {
+  padding: 20px;
+  margin: 24px 0;
+  border: 1px solid rgba(55, 232, 255, 0.12);
+  border-radius: 20px;
+  background: rgba(8, 18, 34, 0.3);
+}
+
+.holo-scenario-chart-panel
+.holo-scenario-section-title {
+  margin-top: 0;
+}
+
+.holo-scenario-chart-panel > p {
+  margin: 0 0 20px;
+  color: #91a8c6;
+  font-size: 0.82rem;
+}
+
+.holo-scenario-chart {
+  width: 100%;
+  min-width: 0;
+  height: 350px;
+}
+
+/* Scenario results */
+
+.holo-scenario-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.holo-scenario-result {
+  --scenario-color: #37e8ff;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid rgba(110, 130, 180, 0.16);
+  border-top: 3px solid var(--scenario-color);
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(17, 31, 53, 0.75),
+    rgba(14, 26, 48, 0.4)
+  );
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.holo-scenario-result:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+}
+
+.holo-scenario-result.optimistic {
+  --scenario-color: #7affdc;
+}
+
+.holo-scenario-result.baseline {
+  --scenario-color: #37e8ff;
+}
+
+.holo-scenario-result.pessimistic {
+  --scenario-color: #ff648c;
+}
+
+.holo-scenario-result-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--scenario-color);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.holo-scenario-result > small {
+  color: #91a8c6;
+  font-size: 0.75rem;
+}
+
+.holo-scenario-final {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  color: var(--scenario-color);
+  overflow-wrap: anywhere;
+}
+
+.holo-scenario-result-details {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(110, 130, 180, 0.15);
+}
+
+.holo-scenario-result-details > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.holo-scenario-result-details span {
+  color: #91a8c6;
+  font-size: 0.75rem;
+}
+
+.holo-scenario-result-details strong {
+  color: #f3f8ff;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.holo-scenario-result-details strong.positive {
+  color: #7affdc;
+}
+
+.holo-scenario-result-details strong.negative {
+  color: #ff648c;
+}
+
+/* Scenario status */
+
+.holo-scenario-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px;
+  margin-top: auto;
+  border-radius: 9px;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.holo-scenario-status > svg {
+  flex-shrink: 0;
+}
+
+.holo-scenario-status.healthy {
+  color: #7affdc;
+  background: rgba(122, 255, 220, 0.06);
+}
+
+.holo-scenario-status.warning {
+  color: #ff648c;
+  background: rgba(255, 100, 140, 0.07);
+}
+
+/* Summary metrics */
+
+.holo-scenario-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.holo-scenario-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid rgba(110, 130, 180, 0.15);
+  border-radius: 15px;
+  background: rgba(14, 26, 48, 0.45);
+}
+
+.holo-scenario-summary small {
+  color: #91a8c6;
+  font-size: 0.75rem;
+}
+
+.holo-scenario-summary strong {
+  color: #f3f8ff;
+  font-size: 1.35rem;
+  overflow-wrap: anywhere;
+}
+
+/* Financial risk notice */
+
+.holo-scenario-risk-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  margin: 22px 0;
+  border: 1px solid rgba(255, 100, 140, 0.25);
+  border-left: 3px solid #ff648c;
+  border-radius: 13px;
+  background: rgba(255, 100, 140, 0.05);
+  color: #ff648c;
+}
+
+.holo-scenario-risk-notice > svg {
+  flex-shrink: 0;
+}
+
+.holo-scenario-risk-notice strong {
+  font-size: 0.9rem;
+}
+
+.holo-scenario-risk-notice p {
+  margin: 8px 0 0;
+  color: #a9bbd2;
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+/* Disclaimer */
+
+.holo-scenario-disclaimer {
+  margin: 22px 0 0;
+  color: #91a8c6;
+  font-size: 0.75rem;
+  line-height: 1.8;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+  .holo-scenario-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .holo-scenario-results {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .holo-scenario-intro {
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .holo-scenario-orb {
+    width: 48px;
+    height: 48px;
+  }
+
+  .holo-scenario-orb > svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .holo-scenario-controls,
+  .holo-scenario-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .holo-scenario-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .holo-scenario-period button,
+  .holo-scenario-actions button {
+    flex: 1;
+  }
+
+  .holo-scenario-chart-panel {
+    padding: 12px;
+  }
+
+  .holo-scenario-chart {
+    height: 280px;
+  }
+
+  .holo-scenario-result {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-scenario-orb::after {
+    animation: none;
+  }
+
+  .holo-scenario-result,
+  .holo-scenario-toolbar button {
+    transition: none;
+  }
+
+  .holo-scenario-result:hover {
+    transform: none;
+  }
+}
