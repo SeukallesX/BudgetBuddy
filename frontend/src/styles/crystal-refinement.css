@@ -1,0 +1,201 @@
+
+/* =====================================================
+   BUDGETBUDDY HOLO 3.0 — CRYSTAL REFINEMENT
+   Phase 2.7 — Mineral Color Balance
+   ===================================================== */
+
+:root {
+  --crystal-deep: #143d38;
+  --crystal-sidebar: #112f2d;
+  --crystal-mineral: #244b4a;
+  --crystal-jade: #87b5a5;
+  --crystal-gold: #d4b77d;
+  --crystal-glacier: #a7cedf;
+  --crystal-pearl: #dce5df;
+
+  --crystal-text: #f2f5ee;
+  --crystal-muted: #b8d1c8;
+  --crystal-income: #9de3c8;
+  --crystal-expense: #f2a9a1;
+
+  --crystal-border: rgba(212, 183, 125, 0.22);
+
+  --crystal-surface: linear-gradient(
+    145deg,
+    rgba(47, 86, 77, 0.96),
+    rgba(26, 59, 55, 0.98)
+  );
+}
+
+/* =====================================================
+   APPLICATION ENVIRONMENT
+   ===================================================== */
+
+.holo-shell {
+  color: var(--crystal-text);
+
+  background:
+    radial-gradient(
+      ellipse at 85% 5%,
+      rgba(135, 181, 165, 0.18),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 10% 90%,
+      rgba(212, 183, 125, 0.09),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #173b36,
+      #244b4a 55%,
+      #183b36
+    ) !important;
+}
+
+.holo-shell .holo-content {
+  background: transparent !important;
+}
+
+/* =====================================================
+   SIDEBAR AND TOPBAR
+   ===================================================== */
+
+.holo-shell .holo-sidebar {
+  background: linear-gradient(
+    180deg,
+    #173b36,
+    #112f2d
+  ) !important;
+
+  border-right: 1px solid var(--crystal-border);
+}
+
+.holo-shell .holo-topbar {
+  background: rgba(20, 61, 56, 0.92) !important;
+  color: var(--crystal-text);
+  border-bottom: 1px solid var(--crystal-border);
+  backdrop-filter: blur(18px);
+}
+
+/* =====================================================
+   FINANCIAL PANELS
+   ===================================================== */
+
+.holo-shell .holo-panel,
+.holo-shell .holo-stat-card {
+  background: var(--crystal-surface) !important;
+
+  border: 1px solid var(--crystal-border);
+
+  box-shadow:
+    0 16px 35px rgba(7, 29, 25, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+
+  color: var(--crystal-text);
+}
+
+.holo-shell .holo-panel-header h2 {
+  color: var(--crystal-text);
+}
+
+.holo-shell .holo-eyebrow {
+  color: var(--crystal-gold) !important;
+}
+
+/* =====================================================
+   LEGACY WALLET CARD
+   ===================================================== */
+
+.holo-shell .holo-wallet-card {
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(212, 183, 125, 0.18),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #315e52,
+      #183b36 65%,
+      #102f2b
+    ) !important;
+
+  color: var(--crystal-text);
+
+  border: 1px solid rgba(212, 183, 125, 0.4);
+
+  box-shadow:
+    0 20px 45px rgba(7, 29, 25, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.holo-shell .wallet-card-center h2 {
+  color: #e0f4e9 !important;
+}
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+
+.holo-shell .primary-button {
+  background: linear-gradient(
+    135deg,
+    #ead6a9,
+    #c5a36b
+  ) !important;
+
+  color: #203c33 !important;
+
+  border: 1px solid rgba(255, 235, 190, 0.45);
+
+  box-shadow: 0 5px 18px rgba(212, 183, 125, 0.13);
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.holo-shell .primary-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 24px rgba(212, 183, 125, 0.25);
+}
+
+/* =====================================================
+   TRANSACTION SEARCH AND FILTERS
+   ===================================================== */
+
+.holo-shell .holo-transactions-panel input,
+.holo-shell .holo-transactions-panel select {
+  background: #173e38 !important;
+  color: var(--crystal-text) !important;
+
+  border-color: rgba(167, 206, 223, 0.18);
+}
+
+.holo-shell .holo-transactions-panel input::placeholder {
+  color: #aac6bc;
+}
+
+/* =====================================================
+   ACCESSIBILITY
+   ===================================================== */
+
+.holo-shell button:focus-visible,
+.holo-shell input:focus-visible,
+.holo-shell select:focus-visible,
+.holo-shell a:focus-visible {
+  outline: 2px solid var(--crystal-gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-shell .primary-button {
+    transition: none;
+  }
+
+  .holo-shell .primary-button:hover {
+    transform: none;
+  }
+}

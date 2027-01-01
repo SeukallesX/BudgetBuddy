@@ -1,6 +1,5 @@
 
 import "./App.css";
-import "./styles/crystal-global.css";
 
 import {
   BrowserRouter,
@@ -16,6 +15,9 @@ import {
 } from "./context/FinanceContext";
 
 import { VIEW_PATHS } from "./components/layout/navigation";
+
+import "./styles/crystal-global.css";
+import "./styles/crystal-refinement.css";
 
 function App() {
   return (

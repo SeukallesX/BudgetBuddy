@@ -1,0 +1,696 @@
+/* ==================================================
+   BUDGETBUDDY HOLO 3.0 — CRYSTAL EDITION
+   INTERACTIVE SAVINGS SANCTUARY
+   ================================================== */
+
+.savings-sanctuary {
+  width: 100%;
+  min-width: 0;
+
+  padding: 26px;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(212, 183, 125, 0.3);
+  border-radius: 24px;
+
+  background:
+    radial-gradient(
+      ellipse at 80% 0%,
+      rgba(167, 206, 223, 0.2),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      #f5f7f0,
+      #e7efe9
+    );
+
+  color: #28483e;
+}
+
+/* ==================================================
+   SANCTUARY HEADING
+   ================================================== */
+
+.sanctuary-heading {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 26px;
+}
+
+.sanctuary-heading h2 {
+  margin: 8px 0;
+
+  font-size: clamp(24px, 3vw, 32px);
+
+  letter-spacing: -0.04em;
+
+  color: #28483e;
+}
+
+.sanctuary-heading p {
+  margin: 0;
+
+  color: #55766b;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.sanctuary-count {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  flex-shrink: 0;
+
+  padding: 9px 14px;
+
+  border: 1px solid rgba(180, 154, 101, 0.35);
+  border-radius: 30px;
+
+  background: rgba(212, 183, 125, 0.1);
+
+  color: #8c7548;
+
+  font-size: 12px;
+}
+
+/* ==================================================
+   COLLECTION LAYOUT
+   ================================================== */
+
+.sanctuary-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    minmax(280px, 1fr);
+
+  align-items: start;
+
+  gap: 22px;
+}
+
+.sanctuary-collection {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: 16px;
+}
+
+/* ==================================================
+   INDIVIDUAL CRYSTAL CARD
+   ================================================== */
+
+.sanctuary-crystal-card {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 14px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 16px;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(40, 125, 112, 0.18);
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.8),
+      rgba(224, 238, 228, 0.8)
+    );
+
+  color: #28483e;
+
+  font-family: inherit;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.sanctuary-crystal-card:hover {
+  border-color: #83b9a6;
+}
+
+.sanctuary-crystal-card.selected {
+  border-color: #b49a65;
+
+  box-shadow:
+    0 0 0 1px rgba(180, 154, 101, 0.15),
+    0 8px 20px rgba(40, 75, 60, 0.06);
+}
+
+.sanctuary-crystal-card.completed {
+  background:
+    linear-gradient(
+      145deg,
+      #f8f3e5,
+      #e9eee3
+    );
+}
+
+.sanctuary-card-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  color: #8c7548;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ==================================================
+   CRYSTAL DISPLAY
+   ================================================== */
+
+.sanctuary-crystal-art {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 190px;
+
+  border-radius: 14px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      rgba(88, 189, 164, 0.2),
+      transparent 70%
+    );
+}
+
+.savings-crystal-svg {
+  display: block;
+
+  width: 100%;
+  max-width: 190px;
+
+  height: auto;
+
+  overflow: visible;
+}
+
+/* ==================================================
+   CRYSTAL FINANCIAL INFORMATION
+   ================================================== */
+
+.sanctuary-card-info {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.sanctuary-card-info h3 {
+  margin: 0 0 4px;
+
+  color: #28483e;
+
+  font-size: 15px;
+  font-weight: 650;
+
+  overflow-wrap: anywhere;
+}
+
+.sanctuary-card-info strong {
+  color: #287d70;
+
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 650;
+
+  letter-spacing: -0.04em;
+
+  overflow-wrap: anywhere;
+}
+
+.sanctuary-card-info small {
+  color: #55766b;
+
+  font-size: 11px;
+}
+
+/* ==================================================
+   CRYSTAL PROGRESS
+   ================================================== */
+
+.sanctuary-mini-track {
+  height: 6px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  background: rgba(40, 125, 112, 0.12);
+}
+
+.sanctuary-mini-track > div {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      #287d70,
+      #83cdb4
+    );
+}
+
+.sanctuary-crystal-card.completed
+.sanctuary-mini-track > div {
+  background:
+    linear-gradient(
+      90deg,
+      #b49a65,
+      #e7d3a4
+    );
+}
+
+.sanctuary-card-bottom {
+  display: flex;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  color: #55766b;
+
+  font-size: 10px;
+}
+
+/* ==================================================
+   SELECTED CRYSTAL DETAILS
+   ================================================== */
+
+.sanctuary-details {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 14px;
+
+  min-width: 0;
+
+  padding: 24px;
+
+  border: 1px solid rgba(212, 183, 125, 0.35);
+  border-radius: 22px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 30%,
+      rgba(88, 189, 164, 0.22),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      #1b4b40,
+      #143a33
+    );
+
+  color: #e2efe5;
+}
+
+.sanctuary-details .crystal-eyebrow {
+  color: #d4b77d;
+}
+
+.sanctuary-details h2 {
+  margin: 0;
+
+  color: #f0f5ee;
+
+  font-size: 23px;
+
+  letter-spacing: -0.03em;
+
+  overflow-wrap: anywhere;
+}
+
+.sanctuary-stage {
+  display: inline-flex;
+
+  align-items: center;
+  align-self: flex-start;
+
+  gap: 7px;
+
+  padding: 7px 12px;
+
+  border: 1px solid rgba(212, 183, 125, 0.3);
+  border-radius: 20px;
+
+  background: rgba(212, 183, 125, 0.08);
+
+  color: #e7d3a4;
+
+  font-size: 11px;
+}
+
+.sanctuary-details-crystal {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 0;
+}
+
+.sanctuary-details-crystal
+.savings-crystal-svg {
+  max-width: 175px;
+}
+
+/* ==================================================
+   SELECTED BALANCE
+   ================================================== */
+
+.sanctuary-selected-balance {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.sanctuary-selected-balance span {
+  color: #b2cfc2;
+
+  font-size: 12px;
+}
+
+.sanctuary-selected-balance strong {
+  color: #b8f1dc;
+
+  font-size: clamp(28px, 4vw, 38px);
+
+  font-weight: 600;
+
+  letter-spacing: -0.04em;
+
+  overflow-wrap: anywhere;
+}
+
+/* ==================================================
+   FINANCIAL DETAILS
+   ================================================== */
+
+.sanctuary-financial-details {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 14px;
+
+  padding: 18px 0;
+
+  border-top:
+    1px solid rgba(180, 220, 200, 0.15);
+
+  border-bottom:
+    1px solid rgba(180, 220, 200, 0.15);
+}
+
+.sanctuary-financial-details > div {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.sanctuary-financial-details span {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  color: #b2cfc2;
+
+  font-size: 12px;
+}
+
+.sanctuary-financial-details strong {
+  color: #e2efe5;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+/* ==================================================
+   CRYSTAL MILESTONES
+   ================================================== */
+
+.sanctuary-milestones h3 {
+  margin: 4px 0 12px;
+
+  color: #e2efe5;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sanctuary-milestone-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 7px;
+}
+
+.sanctuary-milestone {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 12px 4px;
+
+  border: 1px solid rgba(180, 220, 200, 0.12);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.03);
+
+  color: #a2bdb0;
+
+  font-size: 10px;
+}
+
+.sanctuary-milestone.achieved {
+  border-color: rgba(212, 183, 125, 0.5);
+
+  background: rgba(212, 183, 125, 0.12);
+
+  color: #e7d3a4;
+}
+
+/* ==================================================
+   COMPLETED SAVINGS GOAL
+   ================================================== */
+
+.sanctuary-completion {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 13px;
+
+  border: 1px solid rgba(212, 183, 125, 0.35);
+  border-radius: 12px;
+
+  background: rgba(212, 183, 125, 0.1);
+
+  color: #f2e3bd;
+
+  font-size: 12px;
+}
+
+/* ==================================================
+   MANAGEMENT NAVIGATION
+   ================================================== */
+
+.sanctuary-management-link {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 13px;
+
+  border: 1px solid rgba(212, 183, 125, 0.4);
+  border-radius: 12px;
+
+  color: inherit;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition: background 150ms ease;
+}
+
+.sanctuary-management-link:hover {
+  background: rgba(212, 183, 125, 0.12);
+}
+
+#savings-management {
+  scroll-margin-top: 100px;
+}
+
+/* ==================================================
+   EMPTY CRYSTAL COLLECTION
+   ================================================== */
+
+.sanctuary-empty {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 30px 20px;
+
+  text-align: center;
+}
+
+.sanctuary-empty .savings-crystal-svg {
+  max-width: 140px;
+}
+
+.sanctuary-empty h3 {
+  margin: 0;
+
+  color: #28483e;
+}
+
+.sanctuary-empty p {
+  margin: 0;
+
+  color: #55766b;
+
+  font-size: 13px;
+}
+
+/* ==================================================
+   KEYBOARD ACCESSIBILITY
+   ================================================== */
+
+.sanctuary-crystal-card:focus-visible,
+.sanctuary-management-link:focus-visible {
+  outline: 2px solid #b49a65;
+  outline-offset: 4px;
+}
+
+/* ==================================================
+   RESPONSIVE DESIGN
+   ================================================== */
+
+@media (max-width: 1150px) {
+  .sanctuary-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sanctuary-collection {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .sanctuary-collection {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .savings-sanctuary {
+    padding: 16px;
+
+    border-radius: 18px;
+  }
+
+  .sanctuary-heading {
+    flex-direction: column;
+
+    gap: 12px;
+  }
+
+  .sanctuary-collection {
+    grid-template-columns: 1fr;
+  }
+
+  .sanctuary-details {
+    padding: 18px;
+  }
+
+  .sanctuary-crystal-art {
+    min-height: 160px;
+  }
+}
+
+/* ==================================================
+   REDUCED MOTION ACCESSIBILITY
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .sanctuary-crystal-card,
+  .sanctuary-management-link {
+    transition: none;
+  }
+}

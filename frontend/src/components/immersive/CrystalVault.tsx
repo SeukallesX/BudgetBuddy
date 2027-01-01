@@ -1,61 +1,76 @@
+import { useState } from "react";
 
-import { useRef, useState } from "react";
-
-import {
-  Canvas,
-  useFrame,
-} from "@react-three/fiber";
+import { Canvas } from "@react-three/fiber";
 
 import {
   Float,
   OrbitControls,
   RoundedBox,
   Edges,
-  MeshTransmissionMaterial,
-  ContactShadows,
   Environment,
   Lightformer,
 } from "@react-three/drei";
-
-import { Color, type Group } from "three";
 
 import "../../styles/crystal-vault.css";
 
 // ==========================================
 // BUDGETBUDDY HOLO 3.0 — CRYSTAL EDITION
-// Interactive 3D Crystal Vault
+// Interactive 3D Crystal Vault 2.0
 // ==========================================
+
+type CompartmentId =
+  | "balance"
+  | "income"
+  | "expenses"
+  | "savings";
 
 type VaultProps = {
   balance: number;
+  income: number;
+  expenses: number;
+  savings: number;
+  motion: boolean;
+  onExplore: (path: string) => void;
+};
+
+type Compartment = {
+  id: CompartmentId;
+  name: string;
+  value: number;
+  color: string;
+  description: string;
+  path: string;
+};
+
+type GeometryProps = {
+  compartments: Compartment[];
+  selected: CompartmentId;
+  onSelect: (id: CompartmentId) => void;
   motion: boolean;
 };
 
+// ==========================================
+// FINANCIAL VALUE FORMATTER
+// ==========================================
+
+const formatMoney = (value: number) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(value);
+
+// ==========================================
+// INTERACTIVE CRYSTAL COMPARTMENTS
+// ==========================================
+
 function VaultGeometry({
-  balance,
+  compartments,
+  selected,
+  onSelect,
   motion,
-}: VaultProps) {
-  const coreRef = useRef<Group>(null);
-
-  const [hovered, setHovered] = useState(false);
-  const [opened, setOpened] = useState(false);
-
-  const crystalColor =
-    balance >= 0 ? "#58bda4" : "#d99b76";
-
-  useFrame((_, delta) => {
-    if (!coreRef.current) return;
-
-    const target = opened ? 1.12 : 1;
-
-    const scale = motion
-      ? coreRef.current.scale.x +
-        (target - coreRef.current.scale.x) *
-          Math.min(delta * 5, 1)
-      : target;
-
-    coreRef.current.scale.setScalar(scale);
-  });
+}: GeometryProps) {
+  const [hovered, setHovered] =
+    useState<CompartmentId | null>(null);
 
   return (
     <group>
@@ -63,14 +78,14 @@ function VaultGeometry({
       {/* PORCELAIN FOUNDATION */}
 
       <RoundedBox
-        args={[3.7, 0.24, 3.7]}
+        args={[3.2, 0.22, 3.2]}
         radius={0.08}
         position={[0, -1.85, 0]}
       >
         <meshStandardMaterial
           color="#e8e7df"
-          metalness={0.25}
-          roughness={0.25}
+          metalness={0.2}
+          roughness={0.3}
         />
 
         <Edges color="#b49a65" />
@@ -79,165 +94,131 @@ function VaultGeometry({
       {/* CHAMPAGNE GOLD PLATFORM */}
 
       <RoundedBox
-        args={[3.25, 0.12, 3.25]}
+        args={[2.9, 0.12, 2.9]}
         radius={0.05}
-        position={[0, -1.67, 0]}
+        position={[0, -1.68, 0]}
       >
         <meshStandardMaterial
           color="#d4b77d"
-          metalness={0.85}
-          roughness={0.2}
+          metalness={0.75}
+          roughness={0.25}
         />
       </RoundedBox>
 
-      {/* FLOATING CRYSTAL VAULT */}
+      {/* FINANCIAL CRYSTAL STRUCTURE */}
 
       <Float
-        speed={motion ? 1.5 : 0}
-        rotationIntensity={motion ? 0.12 : 0}
-        floatIntensity={motion ? 0.35 : 0}
+        enabled={motion}
+        speed={1.5}
+        rotationIntensity={0}
+        floatIntensity={0.8}
+        floatingRange={[-0.2, 0.2]}
       >
-        <group
-          ref={coreRef}
-          onPointerOver={() => setHovered(true)}
-          onPointerOut={() => setHovered(false)}
-          onClick={(event) => {
-            event.stopPropagation();
+        <group>
 
-            setOpened(
-              (previous) => !previous,
-            );
-          }}
-        >
+          {compartments.map(
+            (compartment, index) => {
+              const active =
+                selected === compartment.id;
 
-          {/* TRANSPARENT CRYSTAL SHELL */}
+              const isHovered =
+                hovered === compartment.id;
 
-          <RoundedBox
-            args={[2.6, 2.6, 2.6]}
-            radius={0.12}
-            smoothness={4}
-          >
-            <MeshTransmissionMaterial
-              color={balance >= 0 ? "#8edac0" : "#e5b28c"}
-              transmission={1}
-              thickness={0.65}
-              roughness={0.025}
-              ior={1.45}
-              chromaticAberration={0.025}
-              anisotropicBlur={0.02}
-              samples={4}
-              resolution={512}
-              background={new Color("#edf3ef")}
-            />
+              const highlighted =
+                active || isHovered;
 
-            <Edges
-              color={
-                hovered
-                  ? "#fff1c9"
-                  : "#d4b77d"
-              }
-              threshold={15}
-            />
-          </RoundedBox>
-
-          {/* INTERNAL FINANCIAL LAYERS */}
-
-          {Array.from({ length: 4 }).map(
-            (_, index) => (
-              <RoundedBox
-                key={index}
-                args={[1.95, 0.16, 1.95]}
-                radius={0.04}
-                position={[
-                  0,
-                  (index - 1.5) *
-                    (opened ? 0.72 : 0.45),
-                  0,
-                ]}
-              >
-                <meshPhysicalMaterial
-                  color={
-                    index % 2 === 0
-                      ? crystalColor
-                      : "#d4b77d"
+              return (
+                <group
+                  key={compartment.id}
+                  position={[
+                    0,
+                    1.15 - index * 0.75,
+                    0,
+                  ]}
+                  scale={
+                    highlighted ? 1.06 : 1
                   }
-                  metalness={0.45}
-                  roughness={0.15}
-                  clearcoat={1}
-                  transparent
-                  opacity={0.85}
-                />
+                  onPointerOver={(event) => {
+                    event.stopPropagation();
 
-                <Edges color="#f4dfad" />
+                    setHovered(compartment.id);
+                  }}
+                  onPointerOut={() =>
+                    setHovered(null)
+                  }
+                  onClick={(event) => {
+                    event.stopPropagation();
 
-              </RoundedBox>
-            ),
+                    // Avoid selecting while dragging
+                    if (event.delta > 5) return;
+
+                    onSelect(compartment.id);
+                  }}
+                >
+
+                  {/* FACETED GEMSTONE */}
+
+                  <mesh
+                    rotation={[
+                      0,
+                      Math.PI / 4,
+                      0,
+                    ]}
+                    scale={[1, 0.34, 1]}
+                  >
+                    <octahedronGeometry
+                      args={[1.4, 0]}
+                    />
+
+                    <meshPhysicalMaterial
+                      color={compartment.color}
+                      metalness={0.35}
+                      roughness={0.2}
+                      clearcoat={0.8}
+                      clearcoatRoughness={0.15}
+                      flatShading
+                      emissive={compartment.color}
+                      emissiveIntensity={
+                        highlighted ? 0.12 : 0
+                      }
+                    />
+
+                    <Edges
+                      color={
+                        highlighted
+                          ? "#fff1c9"
+                          : "#d4b77d"
+                      }
+                    />
+                  </mesh>
+
+                  {/* GOLD COMPARTMENT TRIM */}
+
+                  <mesh
+                    rotation={[
+                      Math.PI / 2,
+                      0,
+                      0,
+                    ]}
+                  >
+                    <torusGeometry
+                      args={[0.99, 0.018, 6, 4]}
+                    />
+
+                    <meshStandardMaterial
+                      color="#d4b77d"
+                      metalness={0.8}
+                      roughness={0.25}
+                    />
+                  </mesh>
+
+                </group>
+              );
+            },
           )}
-
-          {/* CENTRAL CRYSTAL HEART */}
-
-          <mesh rotation={[0.4, 0.4, 0]}>
-            <octahedronGeometry
-              args={[0.65, 0]}
-            />
-
-            <meshPhysicalMaterial
-              color="#a4efda"
-              metalness={0.35}
-              roughness={0.08}
-              clearcoat={1}
-              emissive="#287d70"
-              emissiveIntensity={
-                hovered ? 0.65 : 0.15
-              }
-            />
-          </mesh>
 
         </group>
       </Float>
-
-      {/* FLOATING CRYSTAL FRAGMENTS */}
-
-      {[
-        [-2.1, 0.8, 0.2],
-        [2.1, 0.4, -0.3],
-        [0.5, 1.9, -0.9],
-        [-1.6, -0.3, 1.4],
-      ].map((position, index) => (
-        <Float
-          key={index}
-          speed={
-            motion ? 1.2 + index * 0.4 : 0
-          }
-          rotationIntensity={motion ? 1 : 0}
-          floatIntensity={motion ? 0.7 : 0}
-        >
-          <mesh
-            position={[
-              position[0],
-              position[1],
-              position[2],
-            ]}
-            rotation={[0.3, index, 0.4]}
-          >
-            <octahedronGeometry
-              args={[0.16 + index * 0.04, 0]}
-            />
-
-            <meshPhysicalMaterial
-              color={
-                index % 2 === 0
-                  ? "#a7cedf"
-                  : "#d4b77d"
-              }
-              metalness={0.5}
-              roughness={0.12}
-              clearcoat={1}
-            />
-
-          </mesh>
-        </Float>
-      ))}
 
     </group>
   );
@@ -249,101 +230,238 @@ function VaultGeometry({
 
 export default function CrystalVault({
   balance,
+  income,
+  expenses,
+  savings,
   motion,
+  onExplore,
 }: VaultProps) {
+  const [selected, setSelected] =
+    useState<CompartmentId>("balance");
+
+  const compartments: Compartment[] = [
+    {
+      id: "balance",
+      name: "Balance",
+      value: balance,
+      color:
+        balance >= 0
+          ? "#58bda4"
+          : "#d99b76",
+      description:
+        "Your recorded income minus expenses.",
+      path: "/wallet",
+    },
+    {
+      id: "income",
+      name: "Income",
+      value: income,
+      color: "#d4b77d",
+      description:
+        "Your total recorded income.",
+      path: "/transactions",
+    },
+    {
+      id: "expenses",
+      name: "Expenses",
+      value: expenses,
+      color: "#a7cedf",
+      description:
+        "Your total recorded spending.",
+      path: "/transactions",
+    },
+    {
+      id: "savings",
+      name: "Savings",
+      value: savings,
+      color: "#9dc5a8",
+      description:
+        "Your current recorded goal savings.",
+      path: "/savings",
+    },
+  ];
+
+  const active =
+    compartments.find(
+      (item) => item.id === selected,
+    ) ?? compartments[0];
+
   return (
-    <div className="crystal-vault-scene">
+    <div className="crystal-vault-v2">
 
-      <Canvas
-        camera={{
-          position: [6, 4, 7],
-          fov: 42,
-        }}
-        dpr={[1, 1.5]}
-        gl={{ antialias: true }}
-        fallback={
-          <p>3D rendering is unavailable.</p>
-        }
-      >
+      {/* INTERACTIVE 3D SCENE */}
 
-        {/* SCENE LIGHTING */}
+      <div className="crystal-vault-scene">
 
-        <ambientLight intensity={0.8} />
+        <Canvas
+          camera={{
+            position: [5.5, 3.2, 6.5],
+            fov: 38,
+          }}
+          dpr={[1, 1.25]}
+          frameloop={
+            motion ? "always" : "demand"
+          }
+          gl={{
+            antialias: true,
+            powerPreference: "low-power",
+          }}
+          fallback={
+            <p>3D rendering is unavailable.</p>
+          }
+        >
 
-        <directionalLight
-          position={[5, 7, 5]}
-          intensity={2}
-          color="#fff2d7"
-        />
+          {/* SCENE LIGHTING */}
 
-        <pointLight
-          position={[-4, 2, 3]}
-          intensity={12}
-          color="#a7cedf"
-        />
+          <ambientLight intensity={1} />
 
-        {/* PROCEDURAL STUDIO REFLECTIONS */}
-
-        <Environment resolution={256}>
-
-          <Lightformer
-            intensity={3}
-            color="#ffffff"
-            position={[0, 5, -4]}
-            scale={[10, 5, 1]}
+          <directionalLight
+            position={[5, 7, 5]}
+            intensity={2}
+            color="#fff2d7"
           />
 
-          <Lightformer
-            intensity={2}
-            color="#d4b77d"
-            position={[5, 2, 0]}
-            rotation={[0, -Math.PI / 2, 0]}
-            scale={[5, 5, 1]}
-          />
-
-          <Lightformer
-            intensity={2}
+          <directionalLight
+            position={[-4, 2, 3]}
+            intensity={0.8}
             color="#a7cedf"
-            position={[-5, 2, 0]}
-            rotation={[0, Math.PI / 2, 0]}
-            scale={[5, 5, 1]}
           />
 
-        </Environment>
+          {/* LIGHTWEIGHT STUDIO REFLECTIONS */}
 
-        {/* CRYSTAL OBJECT */}
+          <Environment
+            resolution={128}
+            frames={1}
+          >
+            <Lightformer
+              intensity={2}
+              color="#ffffff"
+              position={[0, 5, -4]}
+              scale={[8, 4, 1]}
+            />
 
-        <VaultGeometry
-          balance={balance}
-          motion={motion}
-        />
+            <Lightformer
+              intensity={1.5}
+              color="#d4b77d"
+              position={[5, 2, 0]}
+              rotation={[
+                0,
+                -Math.PI / 2,
+                0,
+              ]}
+              scale={[5, 5, 1]}
+            />
 
-        {/* SOFT GROUND SHADOWS */}
+            <Lightformer
+              intensity={1.5}
+              color="#a7cedf"
+              position={[-5, 2, 0]}
+              rotation={[
+                0,
+                Math.PI / 2,
+                0,
+              ]}
+              scale={[5, 5, 1]}
+            />
+          </Environment>
 
-        <ContactShadows
-          position={[0, -2, 0]}
-          opacity={0.35}
-          scale={9}
-          blur={2.5}
-          far={5}
-        />
+          {/* CRYSTAL OBJECT */}
 
-        {/* INTERACTIVE CAMERA */}
+          <VaultGeometry
+            compartments={compartments}
+            selected={selected}
+            onSelect={setSelected}
+            motion={motion}
+          />
 
-        <OrbitControls
-          enablePan={false}
-          enableZoom={false}
-          enableDamping={motion}
-          autoRotate={motion}
-          autoRotateSpeed={0.45}
-          minPolarAngle={Math.PI / 5}
-          maxPolarAngle={Math.PI / 2.1}
-        />
+          {/* INTERACTIVE CAMERA */}
 
-      </Canvas>
+          <OrbitControls
+            enablePan={false}
+            enableZoom={false}
+            enableDamping={motion}
+            autoRotate={false}
+            rotateSpeed={0.65}
+            minPolarAngle={Math.PI / 5}
+            maxPolarAngle={Math.PI / 2.1}
+          />
 
-      <div className="crystal-vault-instructions">
-        Drag to rotate · Click vault to expand
+        </Canvas>
+
+        <div className="crystal-vault-instructions">
+          Drag to rotate · Select a crystal
+        </div>
+
+      </div>
+
+      {/* ACCESSIBLE COMPARTMENT CONTROLS */}
+
+      <div
+        className="vault-compartment-controls"
+        role="group"
+        aria-label="Financial compartments"
+      >
+        {compartments.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={
+              `vault-compartment-button ${
+                selected === item.id
+                  ? "active"
+                  : ""
+              }`
+            }
+            aria-pressed={
+              selected === item.id
+            }
+            onClick={() =>
+              setSelected(item.id)
+            }
+          >
+            <span
+              className="vault-compartment-gem"
+              style={{
+                backgroundColor: item.color,
+              }}
+              aria-hidden="true"
+            />
+
+            {item.name}
+
+          </button>
+        ))}
+      </div>
+
+      {/* SELECTED FINANCIAL COMPARTMENT */}
+
+      <div className="vault-compartment-details">
+
+        <div
+          className="vault-compartment-information"
+          aria-live="polite"
+        >
+          <span className="vault-compartment-label">
+            {active.name}
+          </span>
+
+          <strong>
+            {formatMoney(active.value)}
+          </strong>
+
+          <p>{active.description}</p>
+        </div>
+
+        <button
+          type="button"
+          className="vault-explore-button"
+          onClick={() =>
+            onExplore(active.path)
+          }
+        >
+          View details ↗
+        </button>
+
       </div>
 
     </div>

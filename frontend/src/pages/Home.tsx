@@ -38,34 +38,32 @@ export default function Home() {
     totalGoalSavings,
   } = useFinance();
 
-  const [motion, setMotion] = useState(
-    () =>
-      !window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches,
+  const [motion, setMotion] = useState(false);
+
+
+useEffect(() => {
+  const preference = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
   );
 
-  useEffect(() => {
-    const preference = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    );
+  const handleChange = () => {
+    if (preference.matches) {
+      setMotion(false);
+    }
+  };
 
-    const handleChange = () => {
-      setMotion(!preference.matches);
-    };
+  preference.addEventListener(
+    "change",
+    handleChange,
+  );
 
-    preference.addEventListener(
+  return () => {
+    preference.removeEventListener(
       "change",
       handleChange,
     );
-
-    return () => {
-      preference.removeEventListener(
-        "change",
-        handleChange,
-      );
-    };
-  }, []);
+  };
+}, []);
 
   const destinations = [
     {
@@ -228,7 +226,11 @@ export default function Home() {
           >
             <CrystalVault
               balance={totals.balance}
+              income={totals.income}
+              expenses={totals.expenses}
+              savings={totalGoalSavings}
               motion={motion}
+              onExplore={(path) => navigate(path)}
             />
           </Suspense>
 

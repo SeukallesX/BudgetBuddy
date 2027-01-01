@@ -101,6 +101,7 @@ import Home from "./Home";
 import "../styles/holo-scenarios.css";
 import "../styles/holo-3.0-layout.css";
 import SavingsForecast from "../components/SavingsForecast";
+import CrystalEnvironment from "../components/immersive/CrystalEnvironment";
 
 import HoloEffects, {
   TiltCard,
@@ -787,6 +788,14 @@ function DashboardContent() {
 
   return (
     <div className="app-shell holo-shell">
+      {/* HOLO 3.0 — LIVING CRYSTAL ENVIRONMENT */}
+
+      <CrystalEnvironment
+        enabled={true}
+        intensity={70}
+      />
+
+
       {mobileOpen && (
         <button
           type="button"
@@ -891,7 +900,10 @@ function DashboardContent() {
           </div>
         </header>
 
-        <div className={`holo-content holo-page-${view}`}>
+        <div
+          key={view}
+          className={`holo-content holo-page-${view} crystal-page-enter`}
+        >
           
           {/* HOLO 3.0 — CRYSTAL HOME */}
 

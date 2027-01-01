@@ -1,0 +1,201 @@
+/* ============================================
+   BUDGETBUDDY HOLO 3.0
+   Living Crystal Environment
+============================================ */
+
+.crystal-environment {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 20;
+  isolation: isolate;
+}
+
+/* ============================================
+   Atmospheric lighting
+============================================ */
+
+.crystal-ambient-light {
+  position: absolute;
+
+  width: 55vw;
+  height: 55vw;
+
+  border-radius: 50%;
+
+  filter: blur(90px);
+
+  pointer-events: none;
+
+  will-change: transform, opacity;
+}
+
+/* Emerald light */
+
+.crystal-light-one {
+  top: -20%;
+  right: -10%;
+
+  background: radial-gradient(
+    circle,
+    rgba(125, 231, 195, 0.38),
+    transparent 70%
+  );
+
+  animation:
+    crystal-light-drift 18s
+    ease-in-out infinite alternate;
+}
+
+/* Champagne light */
+
+.crystal-light-two {
+  bottom: -25%;
+  left: 5%;
+
+  background: radial-gradient(
+    circle,
+    rgba(230, 196, 126, 0.24),
+    transparent 70%
+  );
+
+  animation:
+    crystal-light-drift 23s
+    ease-in-out infinite alternate-reverse;
+}
+
+/* Glacier light */
+
+.crystal-light-three {
+  top: 35%;
+  left: 35%;
+
+  background: radial-gradient(
+    circle,
+    rgba(163, 220, 235, 0.22),
+    transparent 70%
+  );
+
+  animation:
+    crystal-light-breathe 12s
+    ease-in-out infinite;
+}
+
+/* ============================================
+   Shimmering atmosphere
+============================================ */
+
+.crystal-atmosphere {
+  position: absolute;
+  inset: -50%;
+
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(216, 245, 229, 0.035) 45%,
+    rgba(244, 223, 172, 0.08) 50%,
+    transparent 65%
+  );
+
+  animation:
+    crystal-atmosphere-sweep 25s
+    linear infinite;
+}
+
+/* ============================================
+   Floating particles
+============================================ */
+
+.crystal-particle-canvas {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+/* ============================================
+   Animation keyframes
+============================================ */
+
+@keyframes crystal-light-drift {
+  0% {
+    transform:
+      translate3d(0, 0, 0)
+      scale(1);
+
+    opacity: 0.55;
+  }
+
+  100% {
+    transform:
+      translate3d(-12vw, 8vh, 0)
+      scale(1.25);
+
+    opacity: 0.95;
+  }
+}
+
+@keyframes crystal-light-breathe {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 0.8;
+  }
+}
+
+@keyframes crystal-atmosphere-sweep {
+  from {
+    transform: translateX(-35%);
+  }
+
+  to {
+    transform: translateX(35%);
+  }
+}
+
+/* ============================================
+   Dashboard layering
+============================================ */
+
+.holo-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Preserve fixed and sticky navigation behavior
+   using the existing navigation stylesheet. */
+
+/* ============================================
+   Accessibility
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-environment *,
+  .crystal-ambient-light,
+  .crystal-atmosphere {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .crystal-ambient-light {
+    width: 85vw;
+    height: 85vw;
+
+    filter: blur(60px);
+  }
+}
